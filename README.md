@@ -31,7 +31,7 @@ assets/img/github.svg GitHub mark
 
 - **Text** lives in `index.html`. Each project is one `<article class="project">`.
 - **A new project:** copy an `<article>`. A mockup is optional; without one, drop the `project__demo` block.
-- **Colours:** `--accent` and the other tokens at the top of `site.css`.
+- **Colors:** `--accent` and the other tokens at the top of `site.css`.
 - **Mockups:** each `.stage` has a fixed design size (`data-w`, `data-h`) and is scaled to its column. Window demos also have a compact design for phones (`data-cw`, `data-ch`, styled under `.is-compact`). A demo's script in `demos.js` has `reset`, `poster` (the frame shown with reduced motion) and `run`.
 
 The mockups follow the [Stageshow](https://github.com/benjitaylor/skills) method: a believable screen, real words only where the story is, one gutter, and every motion with a cause. They are illustrations, not screenshots.
