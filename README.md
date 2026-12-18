@@ -25,6 +25,8 @@ assets/css/demos.css  The animated product mockups, scoped under .stage
 assets/js/demos.js    Mockup choreography: one script of beats per demo
 assets/js/icons.js    Icon set (Lucide outlines) and the iOS status bar
 assets/img/github.svg GitHub mark
+assets/img/og.png     Link-preview image (1200x630) used by the og:image tag
+assets/Usman_Akhlaq_Resume.pdf  Resume, linked from the hero and the contact section
 ```
 
 ## Editing
