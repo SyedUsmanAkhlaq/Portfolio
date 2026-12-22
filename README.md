@@ -28,7 +28,7 @@ The site goes live at `https://syedusmanakhlaq.github.io/Portfolio/`.
 ## Structure
 
 ```
-index.html              All content: hero, projects, experience, skills, contact
+index.html              All content: hero, projects, more work, experience, skills, contact
 assets/css/site.css     Layout, type, motion styles (tokens at the top)
 assets/css/demos.css    The one animated mockup (SKYWIREme), scoped under .stage
 assets/js/main.js       Page behaviour and the single animation loop
@@ -36,7 +36,8 @@ assets/js/scene.js      The Three.js scene (backdrop shader, particles, panels)
 assets/js/demos.js      Choreography for the SKYWIREme mockup
 assets/js/icons.js      Icon set (Lucide outlines)
 assets/js/vendor/       three.bundle.js, the tree-shaken Three.js build
-assets/img/apps/        App Store screenshots (WebP) used by the panels and the HTML fallback
+assets/img/apps/        App Store and Google Play screenshots (WebP) used by the panels and the HTML fallback
+assets/img/sites/       Screenshot of a public website, used where a project has no app screens
 assets/img/og.png       Link-preview image (1200x630)
 assets/Usman_Akhlaq_Resume.pdf
 scripts/                Dev-only: rebuilds the Three.js bundle
@@ -63,4 +64,4 @@ If `scene.js` needs another Three.js export, add it to `scripts/three-entry.js` 
 
 ## Notes
 
-SkillResy, reUNITEme and Beantown Pals show real screens from their store listings. SKYWIREme has no store listing, so it keeps an animated mockup that follows the [Stageshow](https://github.com/benjitaylor/skills) method. It is an illustration, not a screenshot.
+SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its card uses a large "340B" instead. The "More work" section lists other shipped apps and side projects that are not live yet. SKYWIREme has no store listing, so it keeps an animated mockup that follows the [Stageshow](https://github.com/benjitaylor/skills) method. It is an illustration, not a screenshot.
