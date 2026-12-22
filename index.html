@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Usman Akhlaq · Senior Software Engineer</title>
   <meta name="description" content="Usman Akhlaq is a senior software engineer in Lahore, Pakistan, building Flutter apps and Django REST backends for healthcare, fintech and emergency response." />
   <meta property="og:title" content="Usman Akhlaq · Senior Software Engineer" />
-  <meta property="og:description" content="Flutter and Django REST. 12+ production apps in healthcare, fintech and emergency response." />
+  <meta property="og:description" content="Flutter and Django REST. 10+ production apps in healthcare, fintech and emergency response." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://syedusmanakhlaq.github.io/Portfolio/" />
   <meta property="og:image" content="https://syedusmanakhlaq.github.io/Portfolio/assets/img/og.png" />
@@ -14,129 +14,165 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Usman Akhlaq, Senior Software Engineer. Flutter and Django REST." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="theme-color" content="#07080b" />
+  <script>
+    // Motion styles only apply when JS runs. If the scripts have not started within 4s, drop them so nothing stays hidden.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__ready) document.documentElement.classList.remove('js'); }, 4000);
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5a524'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%231a1203'%3EUA%3C/text%3E%3C/svg%3E" />
+  <link rel="modulepreload" href="assets/js/main.js" />
+  <link rel="modulepreload" href="assets/js/scene.js" />
+  <link rel="modulepreload" href="assets/js/vendor/three.bundle.js" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/demos.css" />
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
   <header class="nav">
-    <div class="wrap nav__inner">
-      <a class="nav__name" href="#top">Usman Akhlaq</a>
-      <nav class="nav__links" aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a class="nav__cta" href="#contact">Contact</a>
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Usman Akhlaq, back to top"><span class="nav__mark">UA</span><span class="nav__name">Usman Akhlaq</span></a>
+      <nav class="nav__pill" aria-label="Sections">
+        <span class="nav__ind" aria-hidden="true"></span>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#more" data-nav="more">More</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
+      <div class="nav__side">
+        <span class="status"><span class="dot dot--live"></span><span class="status__text">Open to senior and lead roles</span></span>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- ───────────── Hero ───────────── -->
-    <section class="hero wrap">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="dot dot--live"></span>Senior Software Engineer · Lahore, Pakistan</p>
-        <h1>I build mobile products people depend on when it matters most.</h1>
-        <p class="lede">Flutter on the front, Django REST behind it. 6+ years shipping apps for healthcare, fintech and emergency response, and leading teams of up to 8 from requirements to the App Store.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#work">See selected work</a>
-          <a class="btn" href="mailto:uakhlaq88@gmail.com">Email me</a>
-          <a class="btn" href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <section class="hero" id="hero">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow" data-reveal><span class="eyebrow__rule"></span>Senior Software Engineer · Lahore, Pakistan</p>
+          <h1 class="display split" aria-label="I build the app, and the backend behind it.">I build the <em>app,</em> and the <em>backend</em> behind it.</h1>
+          <p class="lede" data-reveal style="--d:380ms">6+ years shipping Flutter apps, and the Django REST backends behind them. Healthcare, fintech and emergency response, live on the App Store and Google Play.</p>
+          <div class="hero__actions" data-reveal style="--d:480ms">
+            <a class="btn btn--primary" href="#work" data-magnetic>See the work <i data-icon="arrow-down" data-size="16"></i></a>
+            <a class="btn" href="mailto:uakhlaq88@gmail.com" data-magnetic>Email me</a>
+            <a class="btn btn--ghost" href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          </div>
+          <dl class="now" data-reveal style="--d:600ms">
+            <div><dt>Now</dt><dd>Leading SkillResy at PureLogics</dd></div>
+            <div><dt>Lahore</dt><dd><span data-clock>--:--</span> PKT</dd></div>
+          </dl>
         </div>
-        <dl class="stats">
-          <div><dt>Years shipping</dt><dd>6+</dd></div>
-          <div><dt>Production apps</dt><dd>12+</dd></div>
-          <div><dt>Crash-free sessions</dt><dd>99%+</dd></div>
-          <div><dt>Largest team led</dt><dd>8</dd></div>
-        </dl>
-      </div>
 
-      <!-- Hero: real screens from three live apps -->
-      <div class="hero__demo">
-        <div class="collage" role="group" aria-label="Screens from reUNITEme, SkillResy and Beantown Pals">
-          <figure class="shot"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" decoding="async" /></figure>
-          <figure class="shot shot--lead"><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" decoding="async" /></figure>
-          <figure class="shot"><img src="assets/img/apps/beantown-stories.webp" width="520" height="1126" alt="Beantown Pals story library for kids" decoding="async" /></figure>
+        <div class="stage3d hero__stage" data-stage="hero" data-pad="0" data-tint="#f5a524"
+             data-cards="reuniteme-emergency-alert skillresy-live-transcription beantown-stories"
+             role="group" aria-label="Screens from reUNITEme, SkillResy and Beantown Pals">
+          <div class="shots">
+            <figure class="shot"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" decoding="async" /></figure>
+            <figure class="shot shot--lead"><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/beantown-stories.webp" width="520" height="1126" alt="Beantown Pals story library for kids" decoding="async" /></figure>
+          </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span>Scroll</span><i></i></a>
     </section>
 
+    <!-- ───────────── Marquee ───────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__row" data-dir="-1"><div class="marquee__track"><span>Flutter</span><span class="o">Django REST</span><span>WebSockets</span><span class="o">Riverpod</span><span>PostgreSQL</span><span class="o">Stripe</span><span>WebRTC</span><span class="o">Celery</span><span>AES-256</span><span class="o">HIPAA</span></div></div>
+      <div class="marquee__row" data-dir="1"><div class="marquee__track"><span class="o">Dart</span><span>Clean Architecture</span><span class="o">Redis</span><span>Docker</span><span class="o">Apple Pay</span><span>Google Pay</span><span class="o">Rive</span><span>CI/CD</span><span class="o">AWS</span><span>Biometrics</span></div></div>
+    </div>
+
     <!-- ───────────── Work ───────────── -->
-    <section id="work" class="section wrap">
+    <section id="work" class="section wrap" data-section="work">
       <div class="section__head">
-        <p class="kicker">Selected work</p>
-        <h2>Products I've led, end to end</h2>
-        <p class="section__note">Screens are from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code.</p>
+        <p class="kicker" data-reveal>01 · Selected work</p>
+        <h2 class="display split">Products I've worked on, from the first screen to the store.</h2>
+        <p class="section__note" data-reveal>Screens are from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code. The AvantGlamp image is a screenshot of the resort's public website.</p>
       </div>
 
       <!-- SkillResy -->
-      <article class="project">
+      <article class="project" style="--tint:#ff7a2f">
         <div class="project__copy">
-          <p class="project__meta">Lead Flutter Developer · Jul 2024 – present</p>
-          <h3>SkillResy</h3>
-          <p class="project__pitch">An AI career platform: live interview coaching, resumes tailored to each company, and a report on how you did.</p>
-          <ul class="ticks">
+          <p class="project__no" data-reveal>01</p>
+          <p class="project__meta" data-reveal>Lead Flutter Developer · Jul 2024 – present</p>
+          <h3 class="project__name split">SkillResy</h3>
+          <p class="project__pitch" data-reveal>An AI career platform: live interview coaching, resumes tailored to each company, and a report on how you did.</p>
+          <ul class="ticks" data-reveal-list>
             <li>Built the real-time Interview Assistant: live transcription over WebSockets, with coaching while the interview is still running.</li>
             <li>Shipped the AI resume builder that writes ATS-optimized, company-specific resumes.</li>
             <li>Built the post-interview analytics dashboard that reports a candidate's strengths and weaknesses.</li>
             <li>Leading a team of 7–8 engineers. The Django REST backend covers Stripe subscriptions, Stripe Tax and bulk candidate invitations.</li>
           </ul>
-          <ul class="tags"><li>Flutter</li><li>Django REST</li><li>WebSockets</li><li>Real-time transcription</li><li>Stripe</li><li>PostgreSQL</li></ul>
-          <p class="project__links"><a href="https://apps.apple.com/pk/app/skillresy/id6755155918" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.skillresy.app" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://skillresy.com" target="_blank" rel="noopener">skillresy.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+          <ul class="tags" data-reveal><li>Flutter</li><li>Django REST</li><li>WebSockets</li><li>Real-time transcription</li><li>Stripe</li><li>PostgreSQL</li></ul>
+          <p class="project__links" data-reveal><a href="https://apps.apple.com/pk/app/skillresy/id6755155918" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.skillresy.app" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://skillresy.com" target="_blank" rel="noopener">skillresy.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
         </div>
-        <div class="project__demo">
-          <div class="shots" role="group" aria-label="Screens from the SkillResy app">
-            <figure class="shot"><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" loading="lazy" decoding="async" /><figcaption>Live interview assistant</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/skillresy-resume-builder.webp" width="520" height="1127" alt="SkillResy resume builder, choosing a resume style" loading="lazy" decoding="async" /><figcaption>AI resume builder</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/skillresy-meeting-summary.webp" width="520" height="1127" alt="SkillResy meeting summary showing duration and key topics" loading="lazy" decoding="async" /><figcaption>Post-interview report</figcaption></figure>
+        <div class="stage3d project__stage" data-stage="skillresy" data-pad="34" data-tint="#ff7a2f"
+             data-cards="skillresy-live-transcription skillresy-resume-builder skillresy-meeting-summary"
+             role="group" aria-label="Screens from the SkillResy app">
+          <div class="shots">
+            <figure class="shot"><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/skillresy-resume-builder.webp" width="520" height="1127" alt="SkillResy resume builder, choosing a resume style" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/skillresy-meeting-summary.webp" width="520" height="1127" alt="SkillResy meeting summary showing duration and key topics" loading="lazy" decoding="async" /></figure>
           </div>
+          <div class="stage__caps"><span>Live interview assistant</span><span>AI resume builder</span><span>Post-interview report</span></div>
         </div>
       </article>
 
       <!-- reUNITEme -->
-      <article class="project project--flip">
+      <article class="project project--flip" style="--tint:#19b3c4">
         <div class="project__copy">
-          <p class="project__meta">Lead Flutter Developer · May 2023 – Feb 2024</p>
-          <h3>reUNITEme</h3>
-          <p class="project__pitch">Emergency response and healthcare reunification: find, identify and reconnect people when every minute counts.</p>
-          <ul class="ticks">
+          <p class="project__no" data-reveal>02</p>
+          <p class="project__meta" data-reveal>Lead Flutter Developer · May 2023 – Feb 2024</p>
+          <h3 class="project__name split">reUNITEme</h3>
+          <p class="project__pitch" data-reveal>Emergency response and healthcare reunification: find, identify and reconnect people when every minute counts.</p>
+          <ul class="ticks" data-reveal-list>
             <li>Led iOS and Android development with a team of 7–8 over 9 months.</li>
             <li>Engineered facial recognition for rapid patient identification in emergencies.</li>
             <li>Built AES-256 file encryption for HIPAA-compliant storage of medical records.</li>
             <li>Built real-time alerts with live location, plus LifeLine, an AI assistant that streams its answers over WebSockets and reads them aloud.</li>
           </ul>
-          <ul class="tags"><li>Flutter</li><li>Django REST</li><li>WebSockets</li><li>AES-256</li><li>Biometrics</li><li>Text-to-speech</li></ul>
-          <p class="project__links"><a href="https://apps.apple.com/us/app/reuniteme/id6544793122" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.pl.dt.reuniteme" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://reuniteme.app" target="_blank" rel="noopener">reuniteme.app <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+          <ul class="tags" data-reveal><li>Flutter</li><li>Django REST</li><li>WebSockets</li><li>AES-256</li><li>Biometrics</li><li>Text-to-speech</li></ul>
+          <p class="project__links" data-reveal><a href="https://apps.apple.com/us/app/reuniteme/id6544793122" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.pl.dt.reuniteme" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://reuniteme.app" target="_blank" rel="noopener">reuniteme.app <i data-icon="arrow-up-right" data-size="14"></i></a></p>
         </div>
-        <div class="project__demo">
-          <div class="shots" role="group" aria-label="Screens from the reUNITEme app">
-            <figure class="shot"><img src="assets/img/apps/reuniteme-face-id.webp" width="520" height="1127" alt="reUNITEme screen listing users identified by a facial-recognition search" loading="lazy" decoding="async" /><figcaption>Facial recognition</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" loading="lazy" decoding="async" /><figcaption>Emergency alerts</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/reuniteme-medical-info.webp" width="520" height="1127" alt="reUNITEme medical information screen with allergies, diagnoses and medications" loading="lazy" decoding="async" /><figcaption>Medical records</figcaption></figure>
+        <div class="stage3d project__stage" data-stage="reuniteme" data-pad="34" data-tint="#19b3c4"
+             data-cards="reuniteme-face-id reuniteme-emergency-alert reuniteme-medical-info"
+             role="group" aria-label="Screens from the reUNITEme app">
+          <div class="shots">
+            <figure class="shot"><img src="assets/img/apps/reuniteme-face-id.webp" width="520" height="1127" alt="reUNITEme screen listing users identified by a facial-recognition search" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/reuniteme-medical-info.webp" width="520" height="1127" alt="reUNITEme medical information screen with allergies, diagnoses and medications" loading="lazy" decoding="async" /></figure>
           </div>
+          <div class="stage__caps"><span>Facial recognition</span><span>Emergency alerts</span><span>Medical records</span></div>
         </div>
       </article>
 
       <!-- SKYWIREme -->
-      <article class="project">
+      <article class="project" style="--tint:#f0443a">
         <div class="project__copy">
-          <p class="project__meta">Lead Flutter Developer · 2023</p>
-          <h3>SKYWIREme</h3>
-          <p class="project__pitch">Critical communication for active threats: one alert reaches everyone by text, voice and email at the same time.</p>
-          <ul class="ticks">
+          <p class="project__no" data-reveal>03</p>
+          <p class="project__meta" data-reveal>Lead Flutter Developer · 2023</p>
+          <h3 class="project__name split">SKYWIREme</h3>
+          <p class="project__pitch" data-reveal>Critical communication for active threats: one alert reaches everyone by text, voice and email at the same time.</p>
+          <ul class="ticks" data-reveal-list>
             <li>Led a 3–4 person team on a rapid cycle to a production release.</li>
             <li>Built unlimited messaging that sends text, voice and email at the same time.</li>
             <li>Optimized the delivery pipeline for speed in time-critical emergencies.</li>
           </ul>
-          <ul class="tags"><li>Flutter</li><li>REST APIs</li><li>SMS &amp; voice</li><li>Email services</li><li>Real-time messaging</li></ul>
-          <p class="project__links"><a href="https://skywireme.com" target="_blank" rel="noopener">skywireme.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+          <ul class="tags" data-reveal><li>Flutter</li><li>REST APIs</li><li>SMS &amp; voice</li><li>Email services</li><li>Real-time messaging</li></ul>
+          <p class="project__links" data-reveal><a href="https://skywireme.com" target="_blank" rel="noopener">skywireme.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
         </div>
-        <div class="project__demo">
+        <div class="stage3d project__stage project__stage--demo" data-stage="skywireme" data-cards="none" data-tint="#f0443a">
           <div class="stage-frame" data-w="600" data-h="370" data-cw="380" data-ch="500">
             <div class="stage demo-broadcast" data-demo="broadcast" role="img" aria-label="Animated illustration: an alert is sent by text, voice and email, and delivery counts climb on each channel">
               <div class="win win--dark bc-win">
@@ -170,39 +206,183 @@
       </article>
 
       <!-- Beantown Pals -->
-      <article class="project project--flip">
+      <article class="project project--flip" style="--tint:#f2b632">
         <div class="project__copy">
-          <p class="project__meta">Lead Flutter Developer · App Store and Google Play</p>
-          <h3>Beantown Pals</h3>
-          <p class="project__pitch">Audio stories, games and Beans rewards for kids in the world of Beantown, with Bucky, Betty and friends.</p>
-          <ul class="ticks">
+          <p class="project__no" data-reveal>04</p>
+          <p class="project__meta" data-reveal>Lead Flutter Developer · App Store and Google Play</p>
+          <h3 class="project__name split">Beantown Pals</h3>
+          <p class="project__pitch" data-reveal>Audio stories, games and Beans rewards for kids in the world of Beantown, with Bucky, Betty and friends.</p>
+          <ul class="ticks" data-reveal-list>
             <li>Led the build, directed the backend and UI/UX work, and was the client's technical contact.</li>
             <li>A growing library of audio stories, with offline downloads and resume-where-you-left-off playback.</li>
             <li>A parent account with a profile for each child, a parent dashboard and consent built into profile creation.</li>
             <li>Beans rewards for finished stories and games, plus monthly and yearly subscriptions only parents can manage.</li>
             <li>Safe by design: no ads, and no email address asked of children under 13.</li>
           </ul>
-          <ul class="tags"><li>Flutter</li><li>Audio playback</li><li>Offline downloads</li><li>Subscriptions</li><li>Family profiles</li></ul>
-          <p class="project__links"><a href="https://apps.apple.com/es/app/beantown-pals-adventure/id6787072764" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.beantown.beanTownPals" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://beantownpals.com" target="_blank" rel="noopener">beantownpals.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+          <ul class="tags" data-reveal><li>Flutter</li><li>Audio playback</li><li>Offline downloads</li><li>Subscriptions</li><li>Family profiles</li></ul>
+          <p class="project__links" data-reveal><a href="https://apps.apple.com/es/app/beantown-pals-adventure/id6787072764" target="_blank" rel="noopener">App Store <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://play.google.com/store/apps/details?id=com.beantown.beanTownPals" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a><a href="https://beantownpals.com" target="_blank" rel="noopener">beantownpals.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
         </div>
-        <div class="project__demo">
-          <div class="shots" role="group" aria-label="Screens from the Beantown Pals app">
-            <figure class="shot"><img src="assets/img/apps/beantown-stories.webp" width="520" height="1127" alt="Beantown Pals story library for kids" loading="lazy" decoding="async" /><figcaption>Story library</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/beantown-beans.webp" width="520" height="1127" alt="Beantown Pals home screen showing Beans earned" loading="lazy" decoding="async" /><figcaption>Beans rewards</figcaption></figure>
-            <figure class="shot"><img src="assets/img/apps/beantown-subscription.webp" width="520" height="1127" alt="Beantown Pals subscription plans screen" loading="lazy" decoding="async" /><figcaption>Subscriptions</figcaption></figure>
+        <div class="stage3d project__stage" data-stage="beantown" data-pad="34" data-tint="#f2b632"
+             data-cards="beantown-stories beantown-beans beantown-subscription"
+             role="group" aria-label="Screens from the Beantown Pals app">
+          <div class="shots">
+            <figure class="shot"><img src="assets/img/apps/beantown-stories.webp" width="520" height="1127" alt="Beantown Pals story library for kids" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/beantown-beans.webp" width="520" height="1127" alt="Beantown Pals home screen showing Beans earned" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/beantown-subscription.webp" width="520" height="1127" alt="Beantown Pals subscription plans screen" loading="lazy" decoding="async" /></figure>
           </div>
+          <div class="stage__caps"><span>Story library</span><span>Beans rewards</span><span>Subscriptions</span></div>
+        </div>
+      </article>
+
+      <!-- AIOMEGA -->
+      <article class="project" id="aiomega" style="--tint:#3b82c4">
+        <div class="project__copy">
+          <p class="project__no" data-reveal>05</p>
+          <p class="project__meta" data-reveal>Mobile Engineer · PureLogics</p>
+          <h3 class="project__name split">AIOMEGA</h3>
+          <p class="project__pitch" data-reveal>A health and fitness app for tracking progress in sleep, nutrition and physical performance, with a dashboard for biometrics, heart rate and metabolism.</p>
+          <p class="project__links" data-reveal><a href="https://play.google.com/store/apps/details?id=com.aioomega.pl" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </div>
+        <div class="stage3d project__stage" data-stage="aiomega" data-pad="34" data-tint="#3b82c4"
+             data-cards="aiomega-onboarding aiomega-dashboard aiomega-welcome"
+             role="group" aria-label="Screens from the AIOMEGA app">
+          <div class="shots">
+            <figure class="shot"><img src="assets/img/apps/aiomega-onboarding.webp" width="520" height="1125" alt="AIOMEGA onboarding screen about better sleep" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/aiomega-dashboard.webp" width="520" height="1125" alt="AIOMEGA dashboard with biometrics, nutrition, heart rate and active metabolism" loading="lazy" decoding="async" /></figure>
+            <figure class="shot"><img src="assets/img/apps/aiomega-welcome.webp" width="520" height="1125" alt="AIOMEGA welcome screen with login and sign up" loading="lazy" decoding="async" /></figure>
+          </div>
+          <div class="stage__caps"><span>Onboarding</span><span>Dashboard</span><span>Welcome</span></div>
+        </div>
+      </article>
+
+      <!-- 340B Program Management -->
+      <article class="project project--flip" id="p340b" style="--tint:#2dd4bf">
+        <div class="project__copy">
+          <p class="project__no" data-reveal>06</p>
+          <p class="project__meta" data-reveal>Backend Engineer · PureLogics · Healthcare</p>
+          <h3 class="project__name split">340B Program Management</h3>
+          <p class="project__pitch" data-reveal>Program management for 340B, the US drug pricing program: compliance, HRSA audit readiness and reporting for hospitals, health centers and their pharmacy partners.</p>
+          <p class="project__links" data-reveal><a href="https://purelogics.com/healthcare/340b-program-management/" target="_blank" rel="noopener">PureLogics project page <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </div>
+        <div class="stage3d project__stage project__stage--demo" data-stage="p340b" data-cards="none" data-tint="#2dd4bf">
+          <div class="stage-type" aria-hidden="true"><span>340B</span></div>
+        </div>
+      </article>
+
+      <!-- AvantGlamp -->
+      <article class="project" id="avantglamp" style="--tint:#7fb069">
+        <div class="project__copy">
+          <p class="project__no" data-reveal>07</p>
+          <p class="project__meta" data-reveal>Mobile and Backend Engineer · PureLogics</p>
+          <h3 class="project__name split">AvantGlamp</h3>
+          <p class="project__pitch" data-reveal>A luxury glamping resort at the NEC in Birmingham, UK. I worked on its mobile app and backend.</p>
+          <p class="project__links" data-reveal><a href="https://avantglamp.com/" target="_blank" rel="noopener">avantglamp.com <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </div>
+        <div class="stage3d project__stage project__stage--demo" data-stage="avantglamp" data-cards="none" data-tint="#7fb069">
+          <figure class="site-shot">
+            <div class="site-shot__bar"><span aria-hidden="true"><i></i><i></i><i></i></span><b>avantglamp.com</b></div>
+            <img src="assets/img/sites/avantglamp-home.webp" width="1100" height="739" alt="AvantGlamp home page showing a glamping pod among trees at the NEC, Birmingham" loading="lazy" decoding="async" />
+          </figure>
         </div>
       </article>
     </section>
 
-    <!-- ───────────── Experience ───────────── -->
-    <section id="experience" class="section wrap">
+    <!-- ───────────── More work ───────────── -->
+    <section id="more" class="section wrap" data-section="more">
       <div class="section__head">
-        <p class="kicker">Experience</p>
-        <h2>Where I've worked</h2>
+        <p class="kicker" data-reveal>02 · More work</p>
+        <h2 class="display split">More apps, and what I build on the side.</h2>
+        <p class="section__note" data-reveal>Other work I've shipped, then side projects that are not live yet.</p>
       </div>
-      <ol class="timeline">
-        <li class="job">
+
+      <h3 class="subhead" data-reveal>Also shipped</h3>
+      <ul class="also">
+        <li class="also__row" data-reveal>
+          <div><h4>Misa Hylton Fashion Academy</h4><p class="also__meta">iOS and Android · No longer in the stores</p></div>
+          <p class="also__what">Mobile app for the fashion academy in New York.</p>
+          <p class="project__links also__links"><a href="https://themhfa.com/" target="_blank" rel="noopener">Academy site <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </li>
+      </ul>
+
+      <h3 class="subhead" data-reveal>Side projects <span>Not live yet</span></h3>
+      <div class="sides">
+        <article class="side" data-reveal style="--tint:#7c8cff">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Groundtruth</h4>
+          <p class="side__pitch">Offline-first inspection app for storm-restoration subcontractors, where crews work for days without signal. A local Drift outbox with ULIDs and per-record base versions, an event-sourced server, CRDT merge on free-text fields, resumable 200-op batches, and a photo pipeline with on-device compression and hash dedupe.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Dart</li><li>Drift</li><li>Riverpod</li><li>freezed</li><li>Dio</li><li>GoRouter</li><li>Patrol</li><li>Firebase Test Lab</li><li>Fastlane</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>SQLAlchemy 2.0</li><li>Postgres 16</li><li>Redis</li><li>arq</li><li>Alembic</li><li>OpenTelemetry</li><li>Tempo</li><li>Grafana</li><li>Terraform</li><li>Argo Rollouts</li><li>GitHub Actions</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#3ecf8e; --d:80ms">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Rigwatch</h4>
+          <p class="side__pitch">Maintenance and telemetry console for industrial compressor fleets: live sensor streams over WebSockets, offline work-order capture, and background sync that survives app kills. It includes an escalation engine with ack chains and an append-only audit trail for compliance export.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Riverpod</li><li>Drift</li><li>WorkManager</li><li>web_socket_channel</li><li>flutter_local_notifications</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis pub/sub</li><li>Celery</li><li>Alembic</li><li>pytest</li><li>testcontainers</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#c084fc">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Paneflow</h4>
+          <p class="side__pitch">Parts catalog browser for field technicians, built for 4G-on-a-good-day conditions. Isolate-based decode, a byte-budgeted LRU cache, velocity-based prefetch, adaptive quality on RTT, and a perf harness that parses <code>flutter drive --profile</code> timelines so regressions fail CI.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>dart:isolate</li><li>cached_network_image</li><li>flutter_driver</li><li>Patrol</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>S3</li><li>Redis</li><li>k6</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#f472b6; --d:80ms">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Pagerline</h4>
+          <p class="side__pitch">On-call companion for small platform teams: runbook execution, ack and escalation chains, and post-incident timelines. It is push-driven, with offline runbook caching so it works from a phone at 3am with no signal.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Riverpod</li><li>Drift</li><li>FCM</li><li>WorkManager</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis</li><li>Celery</li><li>WebSockets</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#38bdf8">
+          <p class="side__top"><b>FastAPI service</b><span>Not live yet</span></p>
+          <h4>Longhaul</h4>
+          <p class="side__pitch">Media ingest service for dispatch attachments: presigned uploads with type and size pinning, an ffmpeg transcode ladder, perceptual-hash dedupe, per-tenant token-bucket quotas, CDN invalidation, and a cost model per 1k uploads.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>FastAPI</li><li>arq</li><li>S3</li><li>ffmpeg</li><li>Postgres</li><li>Redis</li><li>Prometheus</li><li>Locust</li><li>Terraform</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#fb923c; --d:80ms">
+          <p class="side__top"><b>FastAPI service</b><span>Not live yet</span></p>
+          <h4>Toggleroom</h4>
+          <p class="side__pitch">Feature-flag and canary-rollout service with per-tenant targeting, deterministic bucketing, exposure logging, and an Unleash-compatible API so existing SDKs work unchanged.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis</li><li>Unleash API</li><li>Terraform</li><li>k6</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side side--wide" data-reveal style="--tint:#a3e635">
+          <p class="side__top"><b>Python tool</b><span>Not live yet</span></p>
+          <h4>Ledgerloom</h4>
+          <p class="side__pitch">Schema-change review bot: diffs Alembic migrations, flags destructive operations and drift against the live schema, and gates PRs in CI.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>Python</li><li>FastAPI</li><li>Postgres</li><li>Alembic</li><li>GitHub Actions</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Experience ───────────── -->
+    <section id="experience" class="section wrap" data-section="experience">
+      <div class="section__head">
+        <p class="kicker" data-reveal>03 · Experience</p>
+        <h2 class="display split">From a restaurant app to emergency response.</h2>
+      </div>
+      <ol class="timeline" data-timeline>
+        <li class="job" data-reveal>
           <div class="job__when">May 2022 – Present</div>
           <div class="job__what">
             <h3>PureLogics <span class="job__role">Flutter Developer</span></h3>
@@ -216,7 +396,7 @@
             </ul>
           </div>
         </li>
-        <li class="job">
+        <li class="job" data-reveal>
           <div class="job__when">Jul 2021 – Apr 2022</div>
           <div class="job__what">
             <h3>Prisma Technology <span class="job__role">Flutter Developer</span></h3>
@@ -227,28 +407,37 @@
             </ul>
           </div>
         </li>
+        <li class="job" data-reveal>
+          <div class="job__when">Oct 2020 – Jun 2021</div>
+          <div class="job__what">
+            <h3>Musa Usman and Co <span class="job__role">Flutter Developer</span></h3>
+            <ul class="ticks">
+              <li>Built a restaurant app with menus, orders, real-time order status and delivery.</li>
+              <li>Took on freelance Flutter projects alongside the job, 2020 to 2021.</li>
+            </ul>
+          </div>
+        </li>
       </ol>
     </section>
 
     <!-- ───────────── Skills ───────────── -->
-    <section id="skills" class="section wrap">
+    <section id="skills" class="section wrap" data-section="skills">
       <div class="section__head">
-        <p class="kicker">Toolbox</p>
-        <h2>What I work with</h2>
+        <p class="kicker" data-reveal>04 · Toolbox</p>
+        <h2 class="display split">What I build with.</h2>
       </div>
-      <div class="skills">
-        <div class="skill"><h3>Mobile</h3><p>Flutter · Dart · Android (Kotlin) · iOS (Swift) · Method channels · Native integrations</p></div>
-        <div class="skill"><h3>Backend</h3><p>Django REST Framework · PostgreSQL · Firebase · REST · WebSockets · Cloud storage</p></div>
-        <div class="skill"><h3>Architecture</h3><p>Clean Architecture · MVVM · Repository pattern · Modular, feature-based design</p></div>
-        <div class="skill"><h3>State</h3><p>Riverpod · Provider · Bloc · GetX</p></div>
-        <div class="skill"><h3>Real-time</h3><p>WebRTC · Agora · WebSockets · Push notifications · Live transcription</p></div>
-        <div class="skill"><h3>Payments &amp; security</h3><p>Stripe · Apple Pay · Google Pay · PCI-DSS · HIPAA · AES-256 · Biometrics · OAuth2</p></div>
-        <div class="skill"><h3>Quality</h3><p>Unit &amp; widget tests · Mockito · Code review · Profiling &amp; performance</p></div>
-        <div class="skill"><h3>Delivery</h3><p>CI/CD with Codemagic &amp; GitHub Actions · App Store &amp; Play Store releases · Scrum · Jira</p></div>
-        <div class="skill"><h3>UI &amp; motion</h3><p>Rive · Lottie · Custom animations · Material · Cupertino · Figma</p></div>
+      <div class="bento" data-spotlight>
+        <article class="skill skill--mobile" data-reveal><p class="skill__no">01</p><h3>Mobile</h3><ul class="chips"><li>Flutter</li><li>Dart</li><li>Android (Kotlin)</li><li>iOS (Swift)</li><li>Method channels</li><li>Native integrations</li><li>Dio</li><li>go_router</li><li>Google Maps</li><li>Mapbox</li></ul></article>
+        <article class="skill skill--backend" data-reveal style="--d:80ms"><p class="skill__no">02</p><h3>Backend</h3><ul class="chips"><li>Django REST Framework</li><li>Django ORM</li><li>PostgreSQL</li><li>Celery</li><li>Redis</li><li>RabbitMQ</li><li>Django Channels</li><li>Docker</li><li>AWS (ECS, Fargate)</li><li>Swagger / OpenAPI</li><li>Firebase</li></ul></article>
+        <article class="skill skill--arch" data-reveal><p class="skill__no">03</p><h3>Architecture &amp; state</h3><ul class="chips"><li>Clean Architecture</li><li>MVVM</li><li>Repository pattern</li><li>Feature-based modules</li><li>Riverpod</li><li>Provider</li><li>Bloc</li><li>GetX</li></ul></article>
+        <article class="skill skill--sec" data-reveal style="--d:80ms"><p class="skill__no">04</p><h3>Auth &amp; security</h3><ul class="chips"><li>JWT</li><li>OAuth2</li><li>Role-based permissions</li><li>AES-256</li><li>Biometrics</li><li>HIPAA</li><li>PCI-DSS</li></ul></article>
+        <article class="skill skill--pay" data-reveal style="--d:160ms"><p class="skill__no">05</p><h3>Payments</h3><ul class="chips"><li>Stripe subscriptions</li><li>Stripe webhooks</li><li>Stripe Tax</li><li>Apple Pay</li><li>Google Pay</li><li>In-app purchases</li></ul></article>
+        <article class="skill skill--rt" data-reveal><p class="skill__no">06</p><h3>Real-time</h3><ul class="chips"><li>WebSockets</li><li>WebRTC</li><li>Agora</li><li>Push notifications</li><li>Live transcription</li><li>Text-to-speech</li></ul></article>
+        <article class="skill skill--quality" data-reveal style="--d:80ms"><p class="skill__no">07</p><h3>Quality &amp; delivery</h3><ul class="chips"><li>Unit &amp; widget tests</li><li>Mockito</li><li>pytest</li><li>Codemagic</li><li>GitHub Actions</li><li>App Store &amp; Play releases</li><li>Scrum</li><li>Jira</li></ul></article>
+        <article class="skill skill--ui" data-reveal style="--d:160ms"><p class="skill__no">08</p><h3>UI &amp; motion</h3><ul class="chips"><li>Rive</li><li>Lottie</li><li>Custom animations</li><li>Material</li><li>Cupertino</li><li>Figma</li></ul></article>
       </div>
 
-      <div class="creds">
+      <div class="creds" data-reveal>
         <div>
           <p class="kicker">Certifications</p>
           <ul class="plain">
@@ -266,25 +455,31 @@
     </section>
 
     <!-- ───────────── Contact ───────────── -->
-    <section id="contact" class="section wrap contact">
-      <p class="kicker">Contact</p>
-      <h2>Building something people will rely on?</h2>
-      <p class="lede">I'm open to senior and lead roles, remote or hybrid, and to selected contract work in mobile and backend.</p>
-      <a class="contact__mail" href="mailto:uakhlaq88@gmail.com">uakhlaq88@gmail.com <i data-icon="arrow-up-right" data-size="22"></i></a>
-      <div class="contact__links">
-        <a href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <i data-icon="arrow-up-right" data-size="14"></i></a>
-        <a href="https://www.linkedin.com/in/usman-akhlaq" target="_blank" rel="noopener">LinkedIn <i data-icon="arrow-up-right" data-size="14"></i></a>
-        <a href="https://github.com/SyedUsmanAkhlaq" target="_blank" rel="noopener"><img src="assets/img/github.svg" alt="" width="16" height="16" />GitHub <i data-icon="arrow-up-right" data-size="14"></i></a>
+    <section id="contact" class="section contact" data-section="contact" data-stage="contact" data-cards="none" data-tint="#f5a524">
+      <div class="wrap contact__inner">
+        <p class="kicker" data-reveal>05 · Contact</p>
+        <h2 class="display split">Building something people will rely on?</h2>
+        <p class="lede" data-reveal>I'm open to senior and lead roles, remote or hybrid, and to selected contract work in mobile and backend.</p>
+        <div data-reveal><a class="contact__mail" href="mailto:uakhlaq88@gmail.com" data-magnetic>uakhlaq88@gmail.com <i data-icon="arrow-up-right" data-size="28"></i></a></div>
+        <div class="contact__links" data-reveal>
+          <a href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <i data-icon="arrow-up-right" data-size="14"></i></a>
+          <a href="https://www.linkedin.com/in/usman-akhlaq" target="_blank" rel="noopener">LinkedIn <i data-icon="arrow-up-right" data-size="14"></i></a>
+          <a href="https://github.com/SyedUsmanAkhlaq" target="_blank" rel="noopener"><img src="assets/img/github.svg" alt="" width="16" height="16" />GitHub <i data-icon="arrow-up-right" data-size="14"></i></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="foot wrap">
-    <span>© <span data-year>2026</span> Usman Akhlaq</span>
-    <span>Hand-built in HTML, CSS and JavaScript. Product mockups follow the Stageshow method.</span>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>© <span data-year>2026</span> Usman Akhlaq</span>
+      <span>Hand-built with HTML, CSS, JavaScript and Three.js. No template.</span>
+      <a href="#top">Back to top <i data-icon="arrow-up" data-size="14"></i></a>
+    </div>
   </footer>
 
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/demos.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
