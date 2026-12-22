@@ -44,6 +44,7 @@
       <nav class="nav__pill" aria-label="Sections">
         <span class="nav__ind" aria-hidden="true"></span>
         <a href="#work" data-nav="work">Work</a>
+        <a href="#more" data-nav="more">More</a>
         <a href="#experience" data-nav="experience">Experience</a>
         <a href="#skills" data-nav="skills">Skills</a>
         <a href="#contact" data-nav="contact">Contact</a>
@@ -234,10 +235,103 @@
       </article>
     </section>
 
+    <!-- ───────────── More work ───────────── -->
+    <section id="more" class="section wrap" data-section="more">
+      <div class="section__head">
+        <p class="kicker" data-reveal>02 · More work</p>
+        <h2 class="display split">More apps, and what I build on the side.</h2>
+        <p class="section__note" data-reveal>The apps under "Also shipped" have been released. The side projects after them are not live yet.</p>
+      </div>
+
+      <h3 class="subhead" data-reveal>Also shipped</h3>
+      <ul class="also">
+        <li class="also__row" data-reveal>
+          <div><h4>AIOMEGA</h4><p class="also__meta">Android · Google Play</p></div>
+          <p class="also__what">Health and fitness app for tracking progress in sleep, nutrition and physical performance.</p>
+          <p class="project__links also__links"><a href="https://play.google.com/store/apps/details?id=com.aioomega.pl" target="_blank" rel="noopener">Google Play <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </li>
+        <li class="also__row" data-reveal>
+          <div><h4>Misa Hylton Fashion Academy</h4><p class="also__meta">iOS and Android · No longer in the stores</p></div>
+          <p class="also__what">Mobile app for the fashion academy in New York.</p>
+          <p class="project__links also__links"><a href="https://themhfa.com/" target="_blank" rel="noopener">Academy site <i data-icon="arrow-up-right" data-size="14"></i></a></p>
+        </li>
+      </ul>
+
+      <h3 class="subhead" data-reveal>Side projects <span>Not live yet</span></h3>
+      <div class="sides">
+        <article class="side" data-reveal style="--tint:#7c8cff">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Groundtruth</h4>
+          <p class="side__pitch">Offline-first inspection app for storm-restoration subcontractors, where crews work for days without signal. A local Drift outbox with ULIDs and per-record base versions, an event-sourced server, CRDT merge on free-text fields, resumable 200-op batches, and a photo pipeline with on-device compression and hash dedupe.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Dart</li><li>Drift</li><li>Riverpod</li><li>freezed</li><li>Dio</li><li>GoRouter</li><li>Patrol</li><li>Firebase Test Lab</li><li>Fastlane</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>SQLAlchemy 2.0</li><li>Postgres 16</li><li>Redis</li><li>arq</li><li>Alembic</li><li>OpenTelemetry</li><li>Tempo</li><li>Grafana</li><li>Terraform</li><li>Argo Rollouts</li><li>GitHub Actions</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#3ecf8e; --d:80ms">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Rigwatch</h4>
+          <p class="side__pitch">Maintenance and telemetry console for industrial compressor fleets: live sensor streams over WebSockets, offline work-order capture, and background sync that survives app kills. It includes an escalation engine with ack chains and an append-only audit trail for compliance export.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Riverpod</li><li>Drift</li><li>WorkManager</li><li>web_socket_channel</li><li>flutter_local_notifications</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis pub/sub</li><li>Celery</li><li>Alembic</li><li>pytest</li><li>testcontainers</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#c084fc">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Paneflow</h4>
+          <p class="side__pitch">Parts catalog browser for field technicians, built for 4G-on-a-good-day conditions. Isolate-based decode, a byte-budgeted LRU cache, velocity-based prefetch, adaptive quality on RTT, and a perf harness that parses <code>flutter drive --profile</code> timelines so regressions fail CI.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>dart:isolate</li><li>cached_network_image</li><li>flutter_driver</li><li>Patrol</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>S3</li><li>Redis</li><li>k6</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#f472b6; --d:80ms">
+          <p class="side__top"><b>Flutter + FastAPI</b><span>Not live yet</span></p>
+          <h4>Pagerline</h4>
+          <p class="side__pitch">On-call companion for small platform teams: runbook execution, ack and escalation chains, and post-incident timelines. It is push-driven, with offline runbook caching so it works from a phone at 3am with no signal.</p>
+          <div class="side__stack">
+            <div><p>App</p><ul class="tags"><li>Flutter</li><li>Riverpod</li><li>Drift</li><li>FCM</li><li>WorkManager</li></ul></div>
+            <div><p>Backend</p><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis</li><li>Celery</li><li>WebSockets</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#38bdf8">
+          <p class="side__top"><b>FastAPI service</b><span>Not live yet</span></p>
+          <h4>Longhaul</h4>
+          <p class="side__pitch">Media ingest service for dispatch attachments: presigned uploads with type and size pinning, an ffmpeg transcode ladder, perceptual-hash dedupe, per-tenant token-bucket quotas, CDN invalidation, and a cost model per 1k uploads.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>FastAPI</li><li>arq</li><li>S3</li><li>ffmpeg</li><li>Postgres</li><li>Redis</li><li>Prometheus</li><li>Locust</li><li>Terraform</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side" data-reveal style="--tint:#fb923c; --d:80ms">
+          <p class="side__top"><b>FastAPI service</b><span>Not live yet</span></p>
+          <h4>Toggleroom</h4>
+          <p class="side__pitch">Feature-flag and canary-rollout service with per-tenant targeting, deterministic bucketing, exposure logging, and an Unleash-compatible API so existing SDKs work unchanged.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>FastAPI</li><li>Postgres</li><li>Redis</li><li>Unleash API</li><li>Terraform</li><li>k6</li></ul></div>
+          </div>
+        </article>
+
+        <article class="side side--wide" data-reveal style="--tint:#a3e635">
+          <p class="side__top"><b>Python tool</b><span>Not live yet</span></p>
+          <h4>Ledgerloom</h4>
+          <p class="side__pitch">Schema-change review bot: diffs Alembic migrations, flags destructive operations and drift against the live schema, and gates PRs in CI.</p>
+          <div class="side__stack">
+            <div><ul class="tags"><li>Python</li><li>FastAPI</li><li>Postgres</li><li>Alembic</li><li>GitHub Actions</li><li>Docker</li></ul></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ───────────── Experience ───────────── -->
     <section id="experience" class="section wrap" data-section="experience">
       <div class="section__head">
-        <p class="kicker" data-reveal>02 · Experience</p>
+        <p class="kicker" data-reveal>03 · Experience</p>
         <h2 class="display split">From a restaurant app to emergency response.</h2>
       </div>
       <ol class="timeline" data-timeline>
@@ -282,7 +376,7 @@
     <!-- ───────────── Skills ───────────── -->
     <section id="skills" class="section wrap" data-section="skills">
       <div class="section__head">
-        <p class="kicker" data-reveal>03 · Toolbox</p>
+        <p class="kicker" data-reveal>04 · Toolbox</p>
         <h2 class="display split">What I build with.</h2>
       </div>
       <div class="bento" data-spotlight>
@@ -316,7 +410,7 @@
     <!-- ───────────── Contact ───────────── -->
     <section id="contact" class="section contact" data-section="contact" data-stage="contact" data-cards="none" data-tint="#f5a524">
       <div class="wrap contact__inner">
-        <p class="kicker" data-reveal>04 · Contact</p>
+        <p class="kicker" data-reveal>05 · Contact</p>
         <h2 class="display split">Building something people will rely on?</h2>
         <p class="lede" data-reveal>I'm open to senior and lead roles, remote or hybrid, and to selected contract work in mobile and backend.</p>
         <div data-reveal><a class="contact__mail" href="mailto:uakhlaq88@gmail.com" data-magnetic>uakhlaq88@gmail.com <i data-icon="arrow-up-right" data-size="28"></i></a></div>
