@@ -318,6 +318,16 @@ html:not(.gl-ready) .stage__caps { position: static; transform: none; margin-top
 .plain b { font-weight: 500; }
 .plain span { color: var(--ink-3); font-size: 14px; }
 
+/* ─── Project stages without phone screens ────────────────── */
+.stage-type { display: grid; place-items: center; min-height: clamp(260px, 32vw, 440px); border-radius: var(--radius-lg); border: 1px solid var(--line); background: radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%), linear-gradient(180deg, rgba(20, 23, 30, .82), rgba(11, 13, 18, .74)); }
+.stage-type span { font-family: var(--display); font-weight: 700; font-size: clamp(96px, 16vw, 240px); letter-spacing: -0.06em; line-height: .9; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--tint) 70%, transparent); }
+.site-shot { margin: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--raised); box-shadow: 0 50px 120px -40px color-mix(in srgb, var(--tint) 55%, transparent), 0 0 0 1px var(--line-2); }
+.site-shot__bar { display: flex; align-items: center; gap: 14px; height: 38px; padding: 0 14px; background: rgba(255, 255, 255, .05); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.site-shot__bar span { display: inline-flex; gap: 6px; }
+.site-shot__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.site-shot__bar b { font-weight: 400; }
+.site-shot img { display: block; width: 100%; height: auto; }
+
 /* ─── More work ───────────────────────────────────────────── */
 .subhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 22px; font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; }
 .subhead span { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .02em; color: var(--ink-3); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; }
