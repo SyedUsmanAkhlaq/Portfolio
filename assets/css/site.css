@@ -281,6 +281,7 @@ html:not(.gl-ready) .stage__caps { position: static; transform: none; margin-top
 .skill--mobile { grid-column: span 7; }
 .skill--backend { grid-column: span 5; }
 .skill--arch, .skill--sec, .skill--pay, .skill--rt, .skill--quality, .skill--ui { grid-column: span 4; }
+.skill--api, .skill--data { grid-column: span 6; }
 .skill {
   position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: 26px 26px 28px;
   background: linear-gradient(180deg, rgba(20, 23, 30, .82), rgba(11, 13, 18, .74));
@@ -304,11 +305,11 @@ html:not(.gl-ready) .stage__caps { position: static; transform: none; margin-top
 .chips li { font-family: var(--mono); font-size: 12px; color: var(--ink-2); background: rgba(255, 255, 255, .03); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; transition: border-color .2s, color .2s, background .2s; }
 .chips li:hover { border-color: var(--accent); color: var(--ink); background: rgba(245, 165, 36, .08); }
 @media (max-width: 1000px) {
-  .skill--mobile, .skill--backend, .skill--arch, .skill--sec, .skill--pay, .skill--rt, .skill--quality, .skill--ui { grid-column: span 6; }
+  .skill--mobile, .skill--backend, .skill--arch, .skill--sec, .skill--pay, .skill--rt, .skill--quality, .skill--ui, .skill--api, .skill--data { grid-column: span 6; }
 }
 @media (max-width: 620px) {
   .bento { gap: 10px; }
-  .skill--mobile, .skill--backend, .skill--arch, .skill--sec, .skill--pay, .skill--rt, .skill--quality, .skill--ui { grid-column: span 12; }
+  .skill--mobile, .skill--backend, .skill--arch, .skill--sec, .skill--pay, .skill--rt, .skill--quality, .skill--ui, .skill--api, .skill--data { grid-column: span 12; }
 }
 
 .creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: clamp(48px, 7vw, 88px); padding-top: 32px; border-top: 1px solid var(--line); }
