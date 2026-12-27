@@ -1,67 +1,55 @@
-# Usman Akhlaq · Portfolio
+# Usman Akhlaq · Portfolio (variant v2)
 
 Personal site for Usman Akhlaq, Senior Software Engineer (Flutter + Django REST), Lahore.
 
-A static page with no build step for the site itself. HTML, CSS and ES modules are served as written, so it runs as-is on GitHub Pages, Netlify or Vercel. Three.js is vendored as one prebuilt file (see "Three.js bundle").
+This is the **v2 redesign**, kept on the `portfolio-variant-v2` branch. The previous animated Three.js design is untouched on `main`.
 
-## What it does
+A static page with no build step: HTML, CSS and a little JavaScript, served as written. It runs as-is on GitHub Pages, Netlify or Vercel. Fonts are self-hosted, nothing loads from a third party.
 
-- **One WebGL layer behind the whole page** (`scene.js`). A shader draws a dot grid and "signal" rings tinted per project. Particles drift with scroll parallax.
-- **Three floating panels show the real App Store screenshots.** They do not sit in one place. Every frame the scene reads where the active `[data-stage]` element is on screen and flies the panels there, flipping to that project's screens. Because positions come from the DOM, the layout stays in sync on any screen size.
-- **Motion** (`main.js`): masked word reveals, a marquee that speeds up with scroll, a timeline that fills as you scroll, magnetic buttons, a pointer-following light on the skill cards.
-- **Fallbacks:** no WebGL means the page shows the HTML screenshots and a CSS glow. `prefers-reduced-motion` renders the scene once per scroll with no ambient motion. No JS means the content is simply visible.
+## The idea
+
+The page takes on the color of the app it is showing.
+
+- **Opening.** A fan of real store screens. Pick an app and the prints re-fan, the opening turns a pale tint of that app, and the caption link jumps to its section.
+- **Each project.** One flat field of color, chosen so the real store screens sit against it: cobalt for SkillResy (orange screens), orange-red for reUNITEme (white screens), night for SKYWIREme, yellow for Beantown Pals. The scale changes from project to project: a row with the middle screen raised, a cropped strip rising from the bottom, the SKYWIREme mockup, a descending staircase.
+- **Everything else** is quiet paper and white for reading: the PureLogics projects, side projects, experience, toolbox.
+
+No WebGL, no scroll-jacking. The only motion is the fan on load and when you pick an app, a short rise-in for the screens as they scroll into view, and press and hover feedback on controls. `prefers-reduced-motion` keeps the fades and drops the movement.
 
 ## Run locally
-
-ES modules need a server (they will not load from `file://`):
 
 ```sh
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploy on GitHub Pages
-
-Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)`.
-The site goes live at `https://syedusmanakhlaq.github.io/Portfolio/`.
-
 ## Structure
 
 ```
-index.html              All content: hero, projects, more work, experience, skills, contact
-assets/css/site.css     Layout, type, motion styles (tokens at the top)
-assets/css/demos.css    The one animated mockup (SKYWIREme), scoped under .stage
-assets/js/main.js       Page behaviour and the single animation loop
-assets/js/scene.js      The Three.js scene (backdrop shader, particles, panels)
-assets/js/demos.js      Choreography for the SKYWIREme mockup
-assets/js/icons.js      Icon set (Lucide outlines)
-assets/js/vendor/       three.bundle.js, the tree-shaken Three.js build
-assets/img/apps/        App Store and Google Play screenshots (WebP) used by the panels and the HTML fallback
-assets/img/sites/       Screenshot of a public website, used where a project has no app screens
-assets/img/og.png       Link-preview image (1200x630)
+index.html                 All content
+assets/css/site.css        Tokens, layout and motion (tokens at the top)
+assets/css/demos.css       The SKYWIREme mockup, scoped under .stage
+assets/css/menu.css        Folding nav (phone menu), from the taste skill
+assets/js/main.js          Opening picker, scroll reveals, nav marker, Lahore clock
+assets/js/fan.js           <taste-fan> element: the fan of prints
+assets/js/menu.js          Folds the nav links into a menu on narrow screens
+assets/js/demos.js         Choreography for the SKYWIREme mockup
+assets/js/icons.js         Icons used inside the mockup
+assets/fonts/              Familjen Grotesk (display) and Figtree (text), SIL OFL, licences included
+assets/img/apps/           Store screenshots (WebP), used in the opening fan and the project sections
+assets/img/sites/          Screenshot of a public website, used where a project has no app screens
+assets/img/og.png          Link-preview image (1200x630)
 assets/Usman_Akhlaq_Resume.pdf
-scripts/                Dev-only: rebuilds the Three.js bundle
+PRODUCT.md, DESIGN.md      Product facts and the design system, for anyone (or any tool) editing the site
 ```
 
 ## Editing
 
-- **Text** lives in `index.html`. Each project is one `<article class="project">`.
-- **A new project with screenshots:** copy an article, drop three WebP screenshots (520×1127) into `assets/img/apps/`, and set the stage's `data-cards` to the three file names without `.webp` and `data-tint` to the project color. The panels pick them up on their own.
-- **A project without screenshots:** set `data-cards="none"`. The panels step aside and the stage shows whatever HTML you put in it, as SKYWIREme does with its mockup.
-- **Colors:** `--accent` and the other tokens at the top of `site.css`. Per-project colors are `--tint` on the article and `data-tint` on the stage.
-- **Feel of the 3D:** the constants at the top of `scene.js` (`FAN` is where each panel sits in the trio).
-
-## Three.js bundle
-
-`assets/js/vendor/three.bundle.js` is built from `scripts/three-entry.js`, which lists the only Three.js exports the site uses. esbuild tree-shakes the rest, which cuts it to about 570 KB (146 KB gzipped).
-
-```sh
-scripts/build-three.sh            # rebuilds with the pinned version
-scripts/build-three.sh 0.188.0    # or pick a version
-```
-
-If `scene.js` needs another Three.js export, add it to `scripts/three-entry.js` and rebuild.
+- **Text** lives in `index.html`. Each project is one `<article class="project project--a|b|c|d">` with `--bg`, `--fg`, `--soft` and `--rule` set inline.
+- **A new project with screenshots:** copy a project article, drop WebP screenshots into `assets/img/apps/`, pick a field color that contrasts with the screens' own background.
+- **Opening picker:** each `<img>` in `<taste-fan>` needs a matching `<button>` in `.other`, in the same order, carrying `data-tint`, `data-name`, `data-role` and `data-href`. At most five.
+- **Colors and type:** custom properties at the top of `site.css`.
 
 ## Notes
 
-SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its card uses a large "340B" instead. The "More work" section lists other shipped apps and side projects that are not live yet. SKYWIREme has no store listing, so it keeps an animated mockup that follows the [Stageshow](https://github.com/benjitaylor/skills) method. It is an illustration, not a screenshot.
+SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its row uses the project name set large. SKYWIREme has no store listing, so it keeps an animated mockup (an illustration, labelled as one). The side projects are not live yet and are labelled that way.

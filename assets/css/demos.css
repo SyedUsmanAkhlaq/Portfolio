@@ -85,10 +85,10 @@
 .demo-broadcast .bc-ch.is-on .box { background: #3b82f6; box-shadow: none; color: #fff; }
 .demo-broadcast .bc-ch.is-down { transform: scale(.97); }
 .demo-broadcast .bc-send {
-  justify-self: start; height: 36px; padding: 0 16px; border-radius: 8px; background: #3b82f6; color: #fff;
+  justify-self: start; height: 36px; padding: 0 16px; border-radius: 8px; background: #2563eb; color: #fff;
   font-size: 13px; font-weight: 600; display: grid; transition: background .25s, transform .12s;
 }
-.demo-broadcast .bc-send.is-down { transform: scale(.97); background: #2f6fdc; }
+.demo-broadcast .bc-send.is-down { transform: scale(.97); background: #1d4fd1; }
 .demo-broadcast .bc-send > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: opacity .2s; }
 .demo-broadcast .bc-send__b { opacity: 0; }
 .demo-broadcast[data-s="sent"] .bc-send { background: #2b8a3e; }
