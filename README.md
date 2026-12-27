@@ -8,13 +8,24 @@ A static page with no build step: HTML, CSS and a little JavaScript, served as w
 
 ## The idea
 
-The page takes on the color of the app it is showing.
+Two things hold the page together.
 
-- **Opening.** A fan of real store screens. Pick an app and the prints re-fan, the opening turns a pale tint of that app, and the caption link jumps to its section.
-- **Each project.** One flat field of color, chosen so the real store screens sit against it: cobalt for SkillResy (orange screens), orange-red for reUNITEme (white screens), night for SKYWIREme, yellow for Beantown Pals. The scale changes from project to project: a row with the middle screen raised, a cropped strip rising from the bottom, the SKYWIREme mockup, a descending staircase.
-- **Everything else** is quiet paper and white for reading: the PureLogics projects, side projects, experience, toolbox.
+- **It takes on the color of the app it is showing.** The opening tints to the app in front, each project is one flat field, and the bar (and the phone browser's own bar) follows whatever section is underneath.
+- **Every app has two sides.** The headline says "I build the app, and the backend behind it", so the cards turn over: the app on the front, its backend on the back.
 
-No WebGL, no scroll-jacking. The only motion is the fan on load and when you pick an app, a short rise-in for the screens as they scroll into view, and press and hover feedback on controls. `prefers-reduced-motion` keeps the fades and drops the movement.
+What moves, and why:
+
+| Where | Motion | Runs |
+| --- | --- | --- |
+| Opening | Cards turn from app to backend, then the next app comes forward. The headline underlines the half being shown | Until someone clicks; waits under the pointer; pause button |
+| "Two jobs" | One tap travels through Django REST, Stripe, PostgreSQL and a WebSocket, and the phone unlocks | Once on arrival, then on request |
+| SkillResy | A pinned phone pushes to the next screen with each step, and turns over on the last one | With the scroll |
+| reUNITEme | Four phones rise out of the field in the order an emergency runs; rings leave the alert | With the scroll, three rings per visit |
+| Beantown Pals | Beans drop and pile up; the pointer or a tap scatters them | Sleeps once they settle |
+| 340B, AIOMEGA, AvantGlamp, Experience | Data feed, a spread of phones, a slow pan, a line that fills | Three rounds, or with the scroll |
+| Toolbox | Highlights what went into SkillResy or reUNITEme | On click |
+
+Scroll-linked movement uses CSS scroll-driven animations. Where a browser lacks them, everything simply sits in its final place. `prefers-reduced-motion` stops the autoplay and every loop, and turns become short fades. With JavaScript off the content is all there.
 
 ## Run locally
 
@@ -30,26 +41,29 @@ index.html                 All content
 assets/css/site.css        Tokens, layout and motion (tokens at the top)
 assets/css/demos.css       The SKYWIREme mockup, scoped under .stage
 assets/css/menu.css        Folding nav (phone menu), from the taste skill
-assets/js/main.js          Opening picker, scroll reveals, nav marker, Lahore clock
-assets/js/fan.js           <taste-fan> element: the fan of prints
+assets/js/opening.js       The opening: turning cards, tint, autoplay, pointer lean
+assets/js/main.js          Bar color, nav marker, request demo, SkillResy steps, toolbox, copy, clock
+assets/js/beans.js         The Beantown Pals beans (a small canvas simulation)
+assets/js/fan.js           <taste-fan> element: swaps the cards in the fan, from the taste skill
 assets/js/menu.js          Folds the nav links into a menu on narrow screens
 assets/js/demos.js         Choreography for the SKYWIREme mockup
 assets/js/icons.js         Icons used inside the mockup
 assets/fonts/              Familjen Grotesk (display) and Figtree (text), SIL OFL, licences included
-assets/img/apps/           Store screenshots (WebP), used in the opening fan and the project sections
+assets/img/screens/        App screens, 640x1231 WebP, cropped out of the store listing images
 assets/img/sites/          Screenshot of a public website, used where a project has no app screens
 assets/img/og.png          Link-preview image (1200x630)
 assets/Usman_Akhlaq_Resume.pdf
-PRODUCT.md, DESIGN.md      Product facts and the design system, for anyone (or any tool) editing the site
+DESIGN.md                  The design system, for anyone (or any tool) editing the site
 ```
 
 ## Editing
 
 - **Text** lives in `index.html`. Each project is one `<article class="project project--a|b|c|d">` with `--bg`, `--fg`, `--soft` and `--rule` set inline.
-- **A new project with screenshots:** copy a project article, drop WebP screenshots into `assets/img/apps/`, pick a field color that contrasts with the screens' own background.
-- **Opening picker:** each `<img>` in `<taste-fan>` needs a matching `<button>` in `.other`, in the same order, carrying `data-tint`, `data-name`, `data-role` and `data-href`. At most five.
+- **New screens:** crop to the app itself (no store headline, no phone frame), 640x1231, into `assets/img/screens/`. The bezel is drawn by `.phone`.
+- **Opening:** each `.card` in `<taste-fan>` needs a matching `<button>` in `.other`, in the same order, carrying `data-tint`, `data-accent`, `data-name`, `data-role` and `data-href`. At most five. `FRONT` and `BACK` in `opening.js` set how long each side shows.
+- **Toolbox highlights:** the `USED` list in `main.js`. Only name tools the project's own section already mentions.
 - **Colors and type:** custom properties at the top of `site.css`.
 
 ## Notes
 
-SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its row uses the project name set large. SKYWIREme has no store listing, so it keeps an animated mockup (an illustration, labelled as one). The side projects are not live yet and are labelled that way.
+SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens, cropped from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its row uses a small diagram of the data flow. The subscription flow under the opening is a simplified example, labelled as one. SKYWIREme has no store listing, so it keeps an animated mockup (an illustration, labelled as one). The side projects are not live yet and are labelled that way.

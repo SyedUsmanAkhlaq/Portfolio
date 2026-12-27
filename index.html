@@ -45,49 +45,83 @@
   </header>
 
   <main id="top">
-    <!-- ───────────── Opening ───────────── -->
-    <section class="opening" id="opening" style="--tint:#ffe0c8" aria-labelledby="opening-title">
-      <h1 class="opening__title" id="opening-title">I build the app, and the backend behind it.</h1>
-      <p class="opening__context">Usman Akhlaq, senior software engineer in Lahore. 6+ years and 30+ projects delivered: Flutter apps and the Django REST backends behind them. Healthcare, fintech and emergency response, live on the App Store and Google Play.</p>
-
-      <taste-fan class="opening__fan" role="group" aria-label="Screens from four of the apps">
-        <img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" data-tint="#ffe0c8" />
-        <img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" data-tint="#bfe7ef" />
-        <img src="assets/img/apps/beantown-stories.webp" width="520" height="1126" alt="Beantown Pals story library for kids" data-tint="#ffd873" />
-        <img src="assets/img/apps/aiomega-dashboard.webp" width="520" height="1126" alt="AIOMEGA dashboard with biometrics, nutrition, heart rate and active metabolism" data-tint="#c4d8f2" />
-      </taste-fan>
-
-      <div class="other" role="group" aria-label="Pick an app">
-        <button type="button" aria-pressed="true" data-tint="#ffe0c8" data-name="SkillResy" data-role="Lead Developer, Flutter and Django" data-href="#skillresy"><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="" /><span>SkillResy</span></button>
-        <button type="button" aria-pressed="false" data-tint="#bfe7ef" data-name="reUNITEme" data-role="Lead Developer, Flutter and Django" data-href="#reuniteme"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="" /><span>reUNITEme</span></button>
-        <button type="button" aria-pressed="false" data-tint="#ffd873" data-name="Beantown Pals" data-role="Lead Flutter Developer" data-href="#beantown"><img src="assets/img/apps/beantown-stories.webp" width="520" height="1126" alt="" /><span>Beantown Pals</span></button>
-        <button type="button" aria-pressed="false" data-tint="#c4d8f2" data-name="AIOMEGA" data-role="Mobile Engineer, PureLogics" data-href="#aiomega"><img src="assets/img/apps/aiomega-dashboard.webp" width="520" height="1126" alt="" /><span>AIOMEGA</span></button>
+    <!-- ───────────── Opening ─────────────
+         The headline, acted out: each card is an app on the front and its backend on the back. -->
+    <section class="opening" id="opening" data-side="app" aria-labelledby="opening-title">
+      <div class="opening__say">
+        <h1 class="opening__title" id="opening-title"><span class="w">I</span> <span class="w">build</span> <span class="nb"><span class="say" data-say="app"><span class="w">the</span> <span class="w">app</span></span><span class="w">,</span></span> <span class="w">and</span> <span class="say" data-say="back"><span class="w">the</span> <span class="w">backend</span> <span class="w">behind</span> <span class="w">it.</span></span></h1>
+        <p class="opening__context">Usman Akhlaq, senior software engineer in Lahore. 6+ years and 30+ projects delivered: Flutter apps and the Django REST backends behind them. Healthcare, fintech and emergency response, live on the App Store and Google Play.</p>
+        <div class="opening__action">
+          <a class="btn btn--ink" href="mailto:uakhlaq88@gmail.com">Email me</a>
+          <a class="btn btn--line" href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+          <p class="opening__open">Open to senior and lead roles, remote or hybrid.</p>
+        </div>
       </div>
-      <p class="pick-caption" aria-live="polite"><span data-pick-role>Lead Developer, Flutter and Django</span><a data-pick-link href="#skillresy">Read about <span data-pick-name>SkillResy</span></a></p>
 
-      <div class="opening__action">
-        <a class="btn btn--ink" href="mailto:uakhlaq88@gmail.com">Email me</a>
-        <a class="btn btn--line" href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-        <p class="opening__open">Open to senior and lead roles, remote or hybrid.</p>
+      <div class="opening__stage">
+        <taste-fan class="fan" role="group" aria-label="Screens from four of the apps">
+          <div class="card">
+            <div class="turn">
+              <div class="phone"><img src="assets/img/screens/skillresy-live.webp" width="640" height="1231" alt="SkillResy interview screen with live transcription and suggested answers" fetchpriority="high" /></div>
+              <div class="back" aria-hidden="true"><p class="back__title">Behind SkillResy</p><ul class="wire"><li><b>Django REST</b>the API the app talks to</li><li><b>WebSockets</b>carry the live transcription</li><li><b>PostgreSQL</b>the database</li><li><b>Stripe</b>subscriptions and Stripe Tax</li><li><b>Bulk invitations</b>for candidates</li></ul></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="turn">
+              <div class="phone"><img src="assets/img/screens/reuniteme-locate.webp" width="640" height="1231" alt="reUNITEme active emergency screen, a live location on a map" /></div>
+              <div class="back" aria-hidden="true"><p class="back__title">Behind reUNITEme</p><ul class="wire"><li><b>Django REST</b>the API the app talks to</li><li><b>WebSockets</b>stream LifeLine’s answers</li><li><b>AES-256</b>encrypts medical records</li><li><b>Real-time alerts</b>with live location</li></ul></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="turn">
+              <div class="phone"><img src="assets/img/screens/beantown-stories.webp" width="640" height="1231" alt="Beantown Pals story library for kids" /></div>
+              <div class="back" aria-hidden="true"><p class="back__title">Behind Beantown Pals</p><p class="back__sub">I led the app and directed the backend work.</p><ul class="wire"><li><b>Family profiles</b>one per child, under a parent account</li><li><b>Offline stories</b>and resume where you left off</li><li><b>Beans rewards</b>for finished stories and games</li><li><b>Subscriptions</b>managed only by parents</li></ul></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="turn">
+              <div class="phone"><img src="assets/img/screens/aiomega-dashboard.webp" width="640" height="1231" alt="AIOMEGA dashboard with biometrics, nutrition and heart rate" /></div>
+              <div class="back" aria-hidden="true"><p class="back__title">Behind AIOMEGA</p><p class="back__sub">Mobile only on this one.</p><ul class="wire"><li><b>Backend API</b>connected to the app’s screens</li><li><b>Apple Watch</b>its data, read into the app</li><li><b>Samsung watches</b>their data, read into the app</li></ul></div>
+            </div>
+          </div>
+        </taste-fan>
+        <div class="other" role="group" aria-label="Pick an app">
+          <button type="button" aria-pressed="true" data-tint="#ffe0c8" data-accent="#f0640f" data-name="SkillResy" data-role="Lead Developer, Flutter and Django" data-href="#skillresy"><i class="dwell" aria-hidden="true"></i>SkillResy</button>
+          <button type="button" aria-pressed="false" data-tint="#bfe7ef" data-accent="#0b8ba3" data-name="reUNITEme" data-role="Lead Developer, Flutter and Django" data-href="#reuniteme"><i class="dwell" aria-hidden="true"></i>reUNITEme</button>
+          <button type="button" aria-pressed="false" data-tint="#ffd873" data-accent="#ee4a31" data-name="Beantown Pals" data-role="Lead Flutter Developer" data-href="#beantown"><i class="dwell" aria-hidden="true"></i>Beantown Pals</button>
+          <button type="button" aria-pressed="false" data-tint="#c4d8f2" data-accent="#2566c4" data-name="AIOMEGA" data-role="Mobile Engineer, PureLogics" data-href="#aiomega"><i class="dwell" aria-hidden="true"></i>AIOMEGA</button>
+        </div>
+        <div class="opening__foot">
+          <p class="pick-caption"><span data-pick-role>Lead Developer, Flutter and Django</span><a data-pick-link href="#skillresy">Read about <span data-pick-name>SkillResy</span></a></p>
+          <div class="flip" role="group" aria-label="Side of the card">
+            <button type="button" data-flip="app" aria-pressed="true">App</button><button type="button" data-flip="back" aria-pressed="false">Behind it</button>
+          </div>
+          <button type="button" class="play" data-play aria-label="Pause the slideshow"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="play__pause" d="M6.5 4v12M13.5 4v12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="play__go" d="M6.5 4.2v11.6L16 10z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </section>
 
     <!-- ───────────── Both halves ───────────── -->
     <section class="halves wrap" id="about" aria-labelledby="halves-title">
       <h2 class="halves__lede" id="halves-title">Most apps are two jobs: the screens people tap, and the API that has to answer. I do both.</h2>
-      <div class="halves__cols">
-        <div>
-          <h3>On the phone</h3>
-          <p>Flutter and Dart for iOS and Android, with Riverpod and Clean Architecture. Native features through method channels, biometrics, in-app payments with Stripe, Apple Pay and Google Pay, and the App Store and Play releases.</p>
+
+      <!-- A tap on the phone runs through the backend and comes back. Runs once on arrival, then on request. -->
+      <div class="trip" data-trip data-s="idle">
+        <div class="trip__phone phone">
+          <div class="plan">
+            <p class="plan__name">Monthly plan</p>
+            <p class="plan__line">Everything in the app, renewed each month.</p>
+            <div class="plan__result"><svg class="plan__lock" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="13" y="28" width="38" height="28" rx="6" fill="currentColor"/><path d="M21 28v-7a11 11 0 0 1 22 0v7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><svg class="plan__tick" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 33.5l8.5 8.5L45 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <button type="button" class="plan__btn" data-trip-run><span class="plan__a">Subscribe</span><span class="plan__b">One moment</span><span class="plan__c">Subscribed</span></button>
+          </div>
         </div>
-        <div>
-          <h3>Behind it</h3>
-          <p>Django REST Framework on PostgreSQL, with Celery, Redis and WebSockets where the app needs real time. JWT auth and role-based permissions, Stripe subscriptions and webhooks, and Docker on AWS.</p>
-        </div>
-        <dl class="now">
-          <div><dt>Now</dt><dd>Leading SkillResy at PureLogics</dd></div>
-          <div><dt>Lahore</dt><dd><span data-clock>--:--</span> PKT</dd></div>
-        </dl>
+        <ol class="hops">
+          <li class="hop"><h3>Django REST</h3><p>Checks the JWT and the user's role.</p></li>
+          <li class="hop"><h3>Stripe</h3><p>Takes the payment, then confirms it with a webhook.</p></li>
+          <li class="hop"><h3>PostgreSQL</h3><p>Saves the subscription. Celery and Redis queue the receipt.</p></li>
+          <li class="hop"><h3>WebSocket</h3><p>Pushes the result back, and the screen unlocks.</p></li>
+        </ol>
+        <p class="trip__note">A typical flow, simplified and drawn in code. No payment is taken. <button type="button" class="textbtn" data-trip-run>Run it again</button></p>
       </div>
     </section>
 
@@ -95,35 +129,33 @@
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="wrap work__head">
         <h2 id="work-title">Products I've worked on, from the first screen to the store.</h2>
-        <p class="note">Screens are from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code. The AvantGlamp image is a screenshot of the resort's public website.</p>
+        <p class="note">Screens are cropped from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code. The AvantGlamp image is a screenshot of the resort's public website.</p>
       </div>
 
-      <!-- SkillResy -->
-      <article class="project project--a" id="skillresy" style="--bg:#2549d9; --fg:#ffffff; --soft:rgba(255,255,255,.78); --rule:rgba(255,255,255,.28)">
+      <!-- SkillResy: the phone stays put and its screen changes with the step being read. The last step turns it over. -->
+      <article class="project project--a" id="skillresy" style="--bg:#2549d9; --fg:#ffffff; --soft:rgba(255,255,255,.8); --rule:rgba(255,255,255,.28)">
         <div class="wrap">
           <header class="project__head">
             <h3 class="project__name">SkillResy</h3>
             <p class="project__pitch">An AI career platform: live interview coaching, resumes tailored to each company, and a report on how you did.</p>
           </header>
-          <div class="project__body">
-            <div class="project__info">
-              <dl class="facts">
-                <div><dt>Role</dt><dd>Lead Developer (Flutter + Django)</dd></div>
-                <div><dt>When</dt><dd>Jul 2024 – present</dd></div>
-                <div><dt>Built with</dt><dd>Flutter, Django REST, WebSockets, real-time transcription, Stripe, PostgreSQL</dd></div>
-              </dl>
-              <ul class="did">
-                <li>Built the real-time Interview Assistant: live transcription over WebSockets, with coaching while the interview is still running.</li>
-                <li>Shipped the AI resume builder that writes ATS-optimized, company-specific resumes.</li>
-                <li>Built the post-interview analytics dashboard that reports a candidate's strengths and weaknesses.</li>
-                <li>Leading a team of 7–8 engineers. The Django REST backend covers Stripe subscriptions, Stripe Tax and bulk candidate invitations.</li>
-              </ul>
-              <p class="links"><a href="https://apps.apple.com/pk/app/skillresy/id6755155918" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.skillresy.app" target="_blank" rel="noopener">Google Play</a><a href="https://skillresy.com" target="_blank" rel="noopener">skillresy.com</a></p>
-            </div>
-            <div class="prints prints--row">
-              <figure class="print" data-reveal><img src="assets/img/apps/skillresy-live-transcription.webp" width="520" height="1127" alt="SkillResy interview screen with live transcription and suggested answers" loading="lazy" decoding="async" /><figcaption>Live interview assistant</figcaption></figure>
-              <figure class="print" data-reveal style="--d:70ms"><img src="assets/img/apps/skillresy-resume-builder.webp" width="520" height="1127" alt="SkillResy resume builder, choosing a resume style" loading="lazy" decoding="async" /><figcaption>AI resume builder</figcaption></figure>
-              <figure class="print" data-reveal style="--d:140ms"><img src="assets/img/apps/skillresy-meeting-summary.webp" width="520" height="1127" alt="SkillResy meeting summary showing duration and key topics" loading="lazy" decoding="async" /><figcaption>Post-interview report</figcaption></figure>
+          <div class="project__strip">
+            <dl class="facts facts--strip">
+              <div><dt>Role</dt><dd>Lead Developer (Flutter + Django)</dd></div>
+              <div><dt>When</dt><dd>Jul 2024 – present</dd></div>
+              <div><dt>Built with</dt><dd>Flutter, Django REST, WebSockets, real-time transcription, Stripe, PostgreSQL</dd></div>
+            </dl>
+            <p class="links"><a href="https://apps.apple.com/pk/app/skillresy/id6755155918" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.skillresy.app" target="_blank" rel="noopener">Google Play</a><a href="https://skillresy.com" target="_blank" rel="noopener">skillresy.com</a></p>
+          </div>
+          <div class="story" data-story>
+            <ol class="story__steps swipe" tabindex="0" aria-label="What I built on SkillResy">
+              <li class="step"><div class="step__text"><h4>Live interview assistant</h4><p>Built the real-time Interview Assistant: live transcription over WebSockets, with coaching while the interview is still running.</p></div><figure class="shot"><div class="phone"><img src="assets/img/screens/skillresy-live.webp" width="640" height="1231" alt="SkillResy interview screen with live transcription and suggested answers" loading="lazy" decoding="async" /></div></figure></li>
+              <li class="step"><div class="step__text"><h4>AI resume builder</h4><p>Shipped the AI resume builder that writes ATS-optimized, company-specific resumes.</p></div><figure class="shot"><div class="phone"><img src="assets/img/screens/skillresy-resume.webp" width="640" height="1231" alt="SkillResy resume builder, choosing a resume style" loading="lazy" decoding="async" /></div></figure></li>
+              <li class="step"><div class="step__text"><h4>Post-interview report</h4><p>Built the post-interview analytics dashboard that reports a candidate's strengths and weaknesses.</p></div><figure class="shot"><div class="phone"><img src="assets/img/screens/skillresy-report.webp" width="640" height="1231" alt="SkillResy meeting summary showing duration and key topics" loading="lazy" decoding="async" /></div></figure></li>
+              <li class="step"><div class="step__text"><h4>The backend, and the team</h4><p>Leading a team of 7–8 engineers. The Django REST backend covers Stripe subscriptions, Stripe Tax and bulk candidate invitations.</p></div><div class="shot"><div class="phone phone--back"><div class="back"><p class="back__title">Behind SkillResy</p><ul class="wire"><li><b>Django REST</b>the API the app talks to</li><li><b>WebSockets</b>carry the live transcription</li><li><b>PostgreSQL</b>the database</li><li><b>Stripe</b>subscriptions and Stripe Tax</li><li><b>Bulk invitations</b>for candidates</li></ul></div></div></div></li>
+            </ol>
+            <div class="story__stage" aria-hidden="true">
+              <div class="turn"><div class="phone"><div class="screens"><img src="assets/img/screens/skillresy-live.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /><img src="assets/img/screens/skillresy-resume.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /><img src="assets/img/screens/skillresy-report.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /></div></div><div class="back"><p class="back__title">Behind SkillResy</p><ul class="wire"><li><b>Django REST</b>the API the app talks to</li><li><b>WebSockets</b>carry the live transcription</li><li><b>PostgreSQL</b>the database</li><li><b>Stripe</b>subscriptions and Stripe Tax</li><li><b>Bulk invitations</b>for candidates</li></ul></div></div>
             </div>
           </div>
         </div>
@@ -153,10 +185,12 @@
             </div>
           </div>
         </div>
-        <div class="prints prints--crop" role="group" aria-label="Screens from the reUNITEme app">
-          <figure class="print" data-reveal><img src="assets/img/apps/reuniteme-face-id.webp" width="520" height="1127" alt="reUNITEme screen listing users identified by a facial-recognition search" loading="lazy" decoding="async" /></figure>
-          <figure class="print" data-reveal style="--d:70ms"><img src="assets/img/apps/reuniteme-emergency-alert.webp" width="520" height="1127" alt="reUNITEme trigger-emergency screen over a map" loading="lazy" decoding="async" /></figure>
-          <figure class="print" data-reveal style="--d:140ms"><img src="assets/img/apps/reuniteme-medical-info.webp" width="520" height="1127" alt="reUNITEme medical information screen with allergies, diagnoses and medications" loading="lazy" decoding="async" /></figure>
+        <div class="chain swipe" role="group" tabindex="0" aria-label="Screens from the reUNITEme app" data-chain>
+          <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
+          <figure class="shot"><div class="phone"><img src="assets/img/screens/reuniteme-identify.webp" width="640" height="1231" alt="reUNITEme screen listing users identified by a picture search" loading="lazy" decoding="async" /></div><figcaption>Identify</figcaption></figure>
+          <figure class="shot"><div class="phone"><img src="assets/img/screens/reuniteme-alert.webp" width="640" height="1231" alt="reUNITEme trigger-emergency screen over a map" loading="lazy" decoding="async" /></div><figcaption>Alert</figcaption></figure>
+          <figure class="shot"><div class="phone"><img src="assets/img/screens/reuniteme-locate.webp" width="640" height="1231" alt="reUNITEme active emergency screen, a live location on a map" loading="lazy" decoding="async" /></div><figcaption>Locate</figcaption></figure>
+          <figure class="shot"><div class="phone"><img src="assets/img/screens/reuniteme-medical.webp" width="640" height="1231" alt="reUNITEme medical information screen with allergies, diagnoses and medications" loading="lazy" decoding="async" /></div><figcaption>Medical record</figcaption></figure>
         </div>
       </article>
 
@@ -219,16 +253,17 @@
 
       <!-- Beantown Pals -->
       <article class="project project--d" id="beantown" style="--bg:#ffc933; --fg:#0d1117; --soft:rgba(13,17,23,.78); --rule:rgba(13,17,23,.28)">
+        <canvas class="beans" data-beans aria-hidden="true"></canvas>
         <div class="wrap">
           <header class="project__head">
             <h3 class="project__name">Beantown Pals</h3>
             <p class="project__pitch">Audio stories, games and Beans rewards for kids in the world of Beantown, with Bucky, Betty and friends.</p>
           </header>
           <div class="project__body">
-            <div class="prints prints--steps" role="group" aria-label="Screens from the Beantown Pals app">
-              <figure class="print" data-reveal><img src="assets/img/apps/beantown-stories.webp" width="520" height="1126" alt="Beantown Pals story library for kids" loading="lazy" decoding="async" /><figcaption>Story library</figcaption></figure>
-              <figure class="print" data-reveal style="--d:70ms"><img src="assets/img/apps/beantown-beans.webp" width="520" height="1127" alt="Beantown Pals home screen showing Beans earned" loading="lazy" decoding="async" /><figcaption>Beans rewards</figcaption></figure>
-              <figure class="print" data-reveal style="--d:140ms"><img src="assets/img/apps/beantown-subscription.webp" width="520" height="1127" alt="Beantown Pals subscription plans screen" loading="lazy" decoding="async" /><figcaption>Subscriptions</figcaption></figure>
+            <div class="toys swipe" role="group" tabindex="0" aria-label="Screens from the Beantown Pals app">
+              <figure class="shot"><div class="phone"><img src="assets/img/screens/beantown-stories.webp" width="640" height="1231" alt="Beantown Pals story library for kids" loading="lazy" decoding="async" /></div><figcaption>Story library</figcaption></figure>
+              <figure class="shot"><div class="phone"><img src="assets/img/screens/beantown-beans.webp" width="640" height="1231" alt="Beantown Pals home screen showing Beans earned" loading="lazy" decoding="async" /></div><figcaption>Beans rewards</figcaption></figure>
+              <figure class="shot"><div class="phone"><img src="assets/img/screens/beantown-plans.webp" width="640" height="1231" alt="Beantown Pals subscription plans screen" loading="lazy" decoding="async" /></div><figcaption>Subscriptions</figcaption></figure>
             </div>
             <div class="project__info">
               <dl class="facts">
@@ -266,10 +301,10 @@
             </ul>
             <p class="links"><a href="https://play.google.com/store/apps/details?id=com.aioomega.pl" target="_blank" rel="noopener">Google Play</a></p>
           </div>
-          <div class="row__media row__media--prints" role="group" aria-label="Screens from the AIOMEGA app">
-            <figure class="print" data-reveal><img src="assets/img/apps/aiomega-onboarding.webp" width="520" height="1125" alt="AIOMEGA onboarding screen about better sleep" loading="lazy" decoding="async" /></figure>
-            <figure class="print" data-reveal style="--d:70ms"><img src="assets/img/apps/aiomega-dashboard.webp" width="520" height="1125" alt="AIOMEGA dashboard with biometrics, nutrition, heart rate and active metabolism" loading="lazy" decoding="async" /></figure>
-            <figure class="print" data-reveal style="--d:140ms"><img src="assets/img/apps/aiomega-welcome.webp" width="520" height="1125" alt="AIOMEGA welcome screen with login and sign up" loading="lazy" decoding="async" /></figure>
+          <div class="row__media trio" role="group" aria-label="Screens from the AIOMEGA app">
+            <figure class="shot"><div class="phone"><img src="assets/img/screens/aiomega-sleep.webp" width="640" height="1231" alt="AIOMEGA onboarding screen about better sleep" loading="lazy" decoding="async" /></div></figure>
+            <figure class="shot"><div class="phone"><img src="assets/img/screens/aiomega-dashboard.webp" width="640" height="1231" alt="AIOMEGA dashboard with biometrics, nutrition, heart rate and active metabolism" loading="lazy" decoding="async" /></div></figure>
+            <figure class="shot"><div class="phone"><img src="assets/img/screens/aiomega-welcome.webp" width="640" height="1231" alt="AIOMEGA welcome screen with login and sign up" loading="lazy" decoding="async" /></div></figure>
           </div>
         </article>
 
@@ -286,7 +321,20 @@
             </ul>
             <p class="links"><a href="https://purelogics.com/healthcare/340b-program-management/" target="_blank" rel="noopener">PureLogics project page</a></p>
           </div>
-          <div class="row__media row__media--type" aria-hidden="true"><span>340B</span></div>
+          <figure class="row__media feed" data-feed>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Diagram: data from the source systems goes through the backend to inventory, claims and graphs in the mobile app">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M96 78H150M96 150H150M96 222H150" /><path d="M238 150H262M262 78V222M262 78H286M262 150H286M262 222H286" />
+                <path d="M150 78V222" />
+              </g>
+              <g class="feed__box"><rect x="24" y="58" width="72" height="40" rx="8"/><rect x="24" y="130" width="72" height="40" rx="8"/><rect x="24" y="202" width="72" height="40" rx="8"/></g>
+              <g class="feed__rows"><path d="M38 72h44M38 84h28M38 144h44M38 156h34M38 216h44M38 228h22"/></g>
+              <rect class="feed__core" x="140" y="108" width="98" height="84" rx="10"/>
+              <g class="feed__out"><rect x="286" y="58" width="92" height="40" rx="8"/><rect x="286" y="130" width="92" height="40" rx="8"/><rect x="286" y="202" width="92" height="40" rx="8"/></g>
+              <g class="feed__dots"><circle r="5" style="--p:path('M96 78H150V150H262V222H286')"/><circle r="5" style="--p:path('M96 150H262V150H286')"/><circle r="5" style="--p:path('M96 222H150V150H262V78H286')"/></g>
+              <g class="feed__text" text-anchor="middle"><text x="60" y="34">Source data</text><text class="feed__on" x="189" y="155">Backend</text><text x="332" y="34">Mobile app</text><text x="332" y="83">Inventory</text><text x="332" y="155">Claims</text><text x="332" y="227">Graphs</text></g>
+            </svg>
+          </figure>
         </article>
 
         <article class="row" id="avantglamp">
@@ -301,8 +349,8 @@
             </ul>
             <p class="links"><a href="https://avantglamp.com/" target="_blank" rel="noopener">avantglamp.com</a></p>
           </div>
-          <figure class="row__media row__media--site" data-reveal>
-            <img src="assets/img/sites/avantglamp-home.webp" width="1100" height="739" alt="AvantGlamp home page showing a glamping pod among trees at the NEC, Birmingham" loading="lazy" decoding="async" />
+          <figure class="row__media site">
+            <div class="site__frame"><img src="assets/img/sites/avantglamp-home.webp" width="1100" height="739" alt="AvantGlamp home page showing a glamping pod among trees at the NEC, Birmingham" loading="lazy" decoding="async" /></div>
             <figcaption>Screenshot of avantglamp.com</figcaption>
           </figure>
         </article>
@@ -328,8 +376,9 @@
         <article class="slim side">
           <div class="slim__who"><h4>Groundtruth</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
           <div class="slim__what">
-            <p>Offline-first inspection app for storm-restoration subcontractors, where crews work for days without signal. A local Drift outbox with ULIDs and per-record base versions, an event-sourced server, CRDT merge on free-text fields, resumable 200-op batches, and a photo pipeline with on-device compression and hash dedupe.</p>
-            <details><summary>Stack</summary>
+            <p>Offline-first inspection app for storm-restoration subcontractors, where crews work for days without signal.</p>
+            <details><summary>More</summary>
+              <p>A local Drift outbox with ULIDs and per-record base versions, an event-sourced server, CRDT merge on free-text fields, resumable 200-op batches, and a photo pipeline with on-device compression and hash dedupe.</p>
               <p><b>App:</b> Flutter, Dart, Drift, Riverpod, freezed, Dio, GoRouter, Patrol, Firebase Test Lab, Fastlane.</p>
               <p><b>Backend:</b> FastAPI, SQLAlchemy 2.0, Postgres 16, Redis, arq, Alembic, OpenTelemetry, Tempo, Grafana, Terraform, Argo Rollouts, GitHub Actions.</p>
             </details>
@@ -338,8 +387,9 @@
         <article class="slim side">
           <div class="slim__who"><h4>Rigwatch</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
           <div class="slim__what">
-            <p>Maintenance and telemetry console for industrial compressor fleets: live sensor streams over WebSockets, offline work-order capture, and background sync that survives app kills. It includes an escalation engine with ack chains and an append-only audit trail for compliance export.</p>
-            <details><summary>Stack</summary>
+            <p>Maintenance and telemetry console for industrial compressor fleets: live sensor streams over WebSockets, offline work-order capture, and background sync that survives app kills.</p>
+            <details><summary>More</summary>
+              <p>It includes an escalation engine with ack chains and an append-only audit trail for compliance export.</p>
               <p><b>App:</b> Flutter, Riverpod, Drift, WorkManager, web_socket_channel, flutter_local_notifications.</p>
               <p><b>Backend:</b> FastAPI, Postgres, Redis pub/sub, Celery, Alembic, pytest, testcontainers, Docker.</p>
             </details>
@@ -348,8 +398,9 @@
         <article class="slim side">
           <div class="slim__who"><h4>Paneflow</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
           <div class="slim__what">
-            <p>Parts catalog browser for field technicians, built for 4G-on-a-good-day conditions. Isolate-based decode, a byte-budgeted LRU cache, velocity-based prefetch, adaptive quality on RTT, and a perf harness that parses <code>flutter drive --profile</code> timelines so regressions fail CI.</p>
-            <details><summary>Stack</summary>
+            <p>Parts catalog browser for field technicians, built for 4G-on-a-good-day conditions.</p>
+            <details><summary>More</summary>
+              <p>Isolate-based decode, a byte-budgeted LRU cache, velocity-based prefetch, adaptive quality on RTT, and a perf harness that parses <code>flutter drive --profile</code> timelines so regressions fail CI.</p>
               <p><b>App:</b> Flutter, dart:isolate, cached_network_image, flutter_driver, Patrol.</p>
               <p><b>Backend:</b> FastAPI, Postgres, S3, Redis, k6.</p>
             </details>
@@ -358,8 +409,9 @@
         <article class="slim side">
           <div class="slim__who"><h4>Pagerline</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
           <div class="slim__what">
-            <p>On-call companion for small platform teams: runbook execution, ack and escalation chains, and post-incident timelines. It is push-driven, with offline runbook caching so it works from a phone at 3am with no signal.</p>
-            <details><summary>Stack</summary>
+            <p>On-call companion for small platform teams: runbook execution, ack and escalation chains, and post-incident timelines.</p>
+            <details><summary>More</summary>
+              <p>It is push-driven, with offline runbook caching so it works from a phone at 3am with no signal.</p>
               <p><b>App:</b> Flutter, Riverpod, Drift, FCM, WorkManager.</p>
               <p><b>Backend:</b> FastAPI, Postgres, Redis, Celery, WebSockets, Docker.</p>
             </details>
@@ -443,6 +495,9 @@
     <!-- ───────────── Toolbox ───────────── -->
     <section id="skills" class="toolbox wrap" aria-labelledby="skills-title">
       <h2 id="skills-title">What I build with.</h2>
+      <div class="lens" data-lens role="group" aria-label="Highlight the tools used on a project"><span>Show what went into</span>
+        <button type="button" aria-pressed="false" data-app="skillresy">SkillResy</button><button type="button" aria-pressed="false" data-app="reuniteme">reUNITEme</button>
+      </div>
       <dl class="tools">
         <div><dt>Mobile</dt><dd>Flutter, Dart, Android (Kotlin), iOS (Swift), method channels, SwiftUI, native integrations, responsive layouts, Dio, go_router, Google Maps, Mapbox.</dd></div>
         <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, Django ORM, FastAPI (smaller projects), PostgreSQL, Celery, Redis, RabbitMQ, Django Channels, Docker, AWS (ECS, Fargate), Swagger / OpenAPI, Firebase.</dd></div>
@@ -465,13 +520,15 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact__inner">
         <h2 id="contact-title">Building something people will rely on?</h2>
-        <p class="contact__lede">I'm open to senior and lead roles, remote or hybrid, and to selected contract work in mobile and backend. Based in Lahore, UTC+5.</p>
+        <p class="contact__lede">I'm open to senior and lead roles, remote or hybrid, and to selected contract work in mobile and backend. Based in Lahore, UTC+5, where it is <span data-clock>--:--</span> now.</p>
         <p><a class="contact__mail" href="mailto:uakhlaq88@gmail.com">uakhlaq88@gmail.com</a></p>
+        <p class="contact__copy"><button type="button" class="btn btn--light" data-copy="uakhlaq88@gmail.com"><span aria-live="polite">Copy the address</span></button></p>
         <p class="contact__links">
           <a href="assets/Usman_Akhlaq_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
           <a href="https://www.linkedin.com/in/usman-akhlaq" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/SyedUsmanAkhlaq" target="_blank" rel="noopener"><img src="assets/img/github.svg" alt="" width="16" height="16" />GitHub</a>
         </p>
+        <div class="contact__phones" aria-hidden="true"><div class="phone"><img src="assets/img/screens/beantown-beans.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /></div><div class="phone"><img src="assets/img/screens/skillresy-report.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /></div><div class="phone"><img src="assets/img/screens/reuniteme-locate.webp" width="640" height="1231" alt="" loading="lazy" decoding="async" /></div></div>
       </div>
     </section>
   </main>
@@ -486,6 +543,8 @@
 
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/demos.js"></script>
+  <script src="assets/js/opening.js"></script>
+  <script src="assets/js/beans.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

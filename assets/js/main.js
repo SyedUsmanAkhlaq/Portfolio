@@ -1,72 +1,178 @@
 /*
- * Page behaviour. Everything here is optional: with JS off the page is complete,
- * and with reduced motion on the screens simply appear.
+ * Page behaviour outside the opening (opening.js) and the beans (beans.js).
+ * Everything here is optional: with JS off the page is complete.
  *
- *  1. The opening: picking an app (fan.js moves the prints) also tints the
- *     opening and updates the caption link.
- *  2. Screens rise into place once as they enter the viewport.
- *  3. The nav marks the section being read.
- *  4. A live Lahore clock and the footer year.
+ *  1. The bar takes the color of the section under it, and marks it in the nav.
+ *  2. The request demo: one tap, through the backend and back.
+ *  3. SkillResy: the pinned phone changes screen with the step being read.
+ *  4. Short loops that belong to one app: reUNITEme's rings, the 340B feed.
+ *  5. Toolbox: highlight what went into a project.
+ *  6. Copy the email address, Lahore clock, footer year.
+ *
+ * Scroll-linked movement is CSS (see "Motion" in site.css), not here.
  */
 (function () {
   'use strict';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var observes = 'IntersectionObserver' in window;
 
-  /* 1 ─ Opening: pick an app ───────────────────────────────────────── */
-  var opening = $('#opening');
-  var picks = $$('.other button', opening);
-  var roleEl = $('[data-pick-role]', opening);
-  var nameEl = $('[data-pick-name]', opening);
-  var linkEl = $('[data-pick-link]', opening);
+  /* 1 ─ The bar ────────────────────────────────────────────────────── */
+  var bar = $('.bar');
+  var themeMeta = $('meta[name="theme-color"]');
+  var fields = $$('.opening, .halves, .work__head, .project, .purelogics, .more, .experience, .toolbox, .contact');
+  var links = $$('.bar a[href^="#"]').filter(function (a) { return a.getAttribute('href') !== '#top'; });
+  var targets = links.map(function (a) { return $(a.getAttribute('href')); });
+  var under = null, marked = -1, queued = false;
 
-  function applyPick(button) {
-    if (!button) return;
-    opening.style.setProperty('--tint', button.dataset.tint);
-    roleEl.textContent = button.dataset.role;
-    nameEl.textContent = button.dataset.name;
-    linkEl.setAttribute('href', button.dataset.href);
+  function paint() {
+    if (!under) return;
+    var css = getComputedStyle(under);
+    var bg = css.getPropertyValue('--bg').trim(), fg = css.getPropertyValue('--fg').trim();
+    bar.style.setProperty('--bar-bg', bg || 'var(--paper)');
+    bar.style.setProperty('--bar-fg', fg || 'var(--ink)');
+    if (themeMeta) themeMeta.setAttribute('content', bg.charAt(0) === '#' ? bg : '#eef1f6');
   }
-  // fan.js dispatches this when a print comes forward, from a thumbnail or a click on the print itself
-  opening.addEventListener('fanchange', function (e) { applyPick(picks[e.detail.index]); });
+  function look() {
+    queued = false;
+    // A little below the bar, so a section reached from the nav already owns it
+    var line = bar.offsetHeight + 24, now = null;
+    fields.forEach(function (el) { if (el.getBoundingClientRect().top <= line) now = el; });
+    now = now || fields[0];
+    if (now !== under) { under = now; paint(); }
 
-  /* 2 ─ Screens rise in once ───────────────────────────────────────── */
-  var targets = $$('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
+    var middle = window.innerHeight * 0.45, current = -1;
+    targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= middle) current = i; });
+    if (current !== marked) {
+      marked = current;
+      links.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
-  } else {
-    targets.forEach(function (el) { el.classList.add('is-in'); });
+    }
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(look); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('fieldchange', paint);
+  look();
+
+  /* 2 ─ One tap, out and back ──────────────────────────────────────── */
+  var trip = $('[data-trip]');
+  if (trip) {
+    var hops = $$('.hop', trip), rail = $('.hops', trip), run = 0;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, reduced ? Math.min(ms, 60) : ms); }); };
+    var go = async function () {
+      var mine = ++run;
+      trip.classList.add('is-reset');
+      trip.dataset.s = 'idle';
+      hops.forEach(function (h) { h.classList.remove('is-on'); });
+      rail.classList.remove('is-back');
+      void trip.offsetWidth;                       // drop the old run without animating it away
+      trip.classList.remove('is-reset');
+      trip.dataset.s = 'busy';
+      await wait(180);
+      for (var i = 0; i < hops.length; i++) {
+        if (mine !== run) return;                  // someone pressed again: that run owns the wire
+        hops[i].classList.add('is-on');
+        await wait(620);
+      }
+      if (mine !== run) return;
+      rail.classList.add('is-back');
+      await wait(window.matchMedia('(max-width: 900px)').matches ? 200 : 900);   // stacked, there is no return line
+      if (mine === run) trip.dataset.s = 'done';
+    };
+    $$('[data-trip-run]', trip).forEach(function (b) { b.addEventListener('click', go); });
+    if (observes) {
+      var once = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        once.disconnect();
+        if (!run) setTimeout(function () { if (!run) go(); }, reduced ? 0 : 350);
+      }, { threshold: 0.6 });
+      once.observe($('.trip__phone', trip));
+    }
   }
 
-  /* 3 ─ Nav: mark the section in view ──────────────────────────────── */
-  var ids = ['work', 'more', 'experience', 'skills', 'contact'];
-  var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-  function mark(id) {
-    $$('.bar a[href^="#"]').forEach(function (a) {
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+  /* 3 ─ SkillResy: step and screen ─────────────────────────────────── */
+  var story = $('[data-story]');
+  if (story) {
+    var steps = $$('.step', story), screens = $$('.screens img', story), turn = $('.story__stage .turn', story);
+    var setStep = function (at) {
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === at); });
+      // The last step has no screen of its own: it turns the phone over
+      var screen = Math.min(at, screens.length - 1);
+      screens.forEach(function (img, i) {
+        img.classList.toggle('is-on', i === screen);
+        img.classList.toggle('is-past', i < screen);
+      });
+      turn.classList.toggle('is-turned', at >= screens.length);
+    };
+    setStep(0);
+    if (observes) {
+      var reader = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setStep(steps.indexOf(e.target)); });
+      }, { rootMargin: '-49% 0px -49% 0px' });
+      steps.forEach(function (s) { reader.observe(s); });
+    }
+  }
+
+  /* 4 ─ Loops with an owner: three rounds each time they come into view ── */
+  function whileSeen(el, cls, threshold) {
+    if (!el || !observes || reduced) return;
+    new IntersectionObserver(function (entries) {
+      el.classList.toggle(cls, entries[entries.length - 1].isIntersecting);
+    }, { threshold: threshold }).observe(el.closest('.shot, .feed, .chain') || el);
+  }
+  whileSeen($('.rings'), 'is-ringing', 0.55);
+  whileSeen($('[data-feed]'), 'is-moving', 0.7);
+
+  /* 5 ─ Toolbox ────────────────────────────────────────────────────── */
+  // Only what each project's own section on this page already names, plus the language under it
+  var USED = {
+    skillresy: ['Flutter', 'Dart', 'Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'WebSockets', 'live transcription', 'Stripe API', 'Stripe subscriptions', 'Stripe Tax', 'App Store and Play releases'],
+    reuniteme: ['Flutter', 'Dart', 'Python', 'Django', 'Django REST Framework', 'WebSockets', 'AES-256', 'biometrics', 'HIPAA', 'text-to-speech', 'App Store and Play releases']
+  };
+  var box = $('.toolbox');
+  $$('.tools dd', box).forEach(function (dd) {
+    var names = dd.textContent.replace(/\.$/, '').split(/,\s*(?![^()]*\))/);   // commas, but not the ones inside brackets
+    dd.textContent = '';
+    names.forEach(function (name, i) {
+      var tool = document.createElement('span');
+      tool.className = 'tool';
+      tool.textContent = name;
+      dd.append(tool, i < names.length - 1 ? ', ' : '.');
     });
-  }
-  if ('IntersectionObserver' in window && sections.length) {
-    var seen = {};
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      var current = null;
-      sections.forEach(function (s) { if (seen[s.id]) current = s.id; });
-      mark(current);
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { spy.observe(s); });
+  });
+  var lenses = $$('[data-lens] button', box);
+  lenses.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var app = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.app;
+      box.dataset.lit = app;
+      lenses.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.app === app)); });
+      $$('.tool', box).forEach(function (t) { t.classList.toggle('is-lit', !!app && USED[app].indexOf(t.textContent) > -1); });
+    });
+  });
+
+  /* 6 ─ Small things ───────────────────────────────────────────────── */
+  var copy = $('[data-copy]');
+  if (copy) {
+    if (!navigator.clipboard) copy.parentElement.remove();
+    else {
+      var label = $('span', copy), rest = label.textContent, back;
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(copy.dataset.copy).then(function () {
+          label.textContent = 'Copied';
+        }, function () {
+          label.textContent = 'Could not copy';
+        }).then(function () {
+          clearTimeout(back);
+          back = setTimeout(function () { label.textContent = rest; }, 1800);
+        });
+      });
+    }
   }
 
-  /* 4 ─ Lahore clock, footer year ──────────────────────────────────── */
   var clock = $('[data-clock]');
   function tick() {
     if (!clock) return;
