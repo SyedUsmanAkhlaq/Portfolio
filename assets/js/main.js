@@ -1,248 +1,189 @@
 /*
- * Page behaviour: text reveals, nav, marquee, hover effects, and the single
- * animation loop that also drives the WebGL scene (scene.js).
+ * Page behaviour outside the opening (opening.js) and the beans (beans.js).
+ * Everything here is optional: with JS off the page is complete.
  *
- * Everything here is progressive: with JS off, or with reduced motion on, the
- * page is complete and readable without any of it.
+ *  1. The bar takes the color of the section under it, and marks it in the nav.
+ *  2. The request demo: one tap, through the backend and back.
+ *  3. SkillResy: the pinned phone changes screen with the step being read.
+ *  4. Short loops that belong to one app: reUNITEme's rings, the 340B feed.
+ *  5. Toolbox: highlight what went into a project.
+ *  6. Copy the email address, Lahore clock, footer year.
+ *
+ * Scroll-linked movement is CSS (see "Motion" in site.css), not here.
  */
-import { createScene } from './scene.js';
+(function () {
+  'use strict';
 
-const doc = document.documentElement;
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const lerp = (a, b, t) => a + (b - a) * t;
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var observes = 'IntersectionObserver' in window;
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const mobile = matchMedia('(max-width: 760px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  /* 1 ─ The bar ────────────────────────────────────────────────────── */
+  var bar = $('.bar');
+  var themeMeta = $('meta[name="theme-color"]');
+  var fields = $$('.opening, .halves, .work__head, .project, .purelogics, .more, .experience, .toolbox, .contact');
+  var links = $$('.bar a[href^="#"]').filter(function (a) { return a.getAttribute('href') !== '#top'; });
+  var targets = links.map(function (a) { return $(a.getAttribute('href')); });
+  var under = null, marked = -1, queued = false;
 
-/* ─── Split headings into masked words ───────────────────────────────── */
-function splitWords(el) {
-  const label = el.getAttribute('aria-label') || el.textContent.replace(/\s+/g, ' ').trim();
-  el.setAttribute('aria-label', label);
-  let n = 0;
-  const walk = (node) => {
-    Array.from(node.childNodes).forEach((child) => {
-      if (child.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span');
-          w.className = 'w';
-          w.setAttribute('aria-hidden', 'true');
-          const wi = document.createElement('span');
-          wi.className = 'wi';
-          wi.style.setProperty('--i', n++);
-          wi.textContent = part;
-          w.appendChild(wi);
-          frag.appendChild(w);
-        });
-        child.replaceWith(frag);
-      } else if (child.nodeType === 1 && child.tagName !== 'BR') {
-        walk(child);
-      }
-    });
-  };
-  walk(el);
-  el.classList.add('is-split');
-}
-$$('.split').forEach(splitWords);
-
-/* ─── Reveal on scroll ───────────────────────────────────────────────── */
-$$('[data-reveal-list]').forEach((ul) => $$('li', ul).forEach((li, i) => li.style.setProperty('--i', i)));
-const revealTargets = $$('[data-reveal], [data-reveal-list], .split');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-  revealTargets.forEach((el) => io.observe(el));
-} else {
-  revealTargets.forEach((el) => el.classList.add('is-in'));
-}
-
-/* ─── Nav: sliding indicator + active section ────────────────────────── */
-const navLinks = $$('.nav__pill a');
-const ind = $('.nav__ind');
-let activeLink = null;
-function moveIndicator() {
-  if (!activeLink) { ind.classList.remove('is-on'); return; }
-  ind.style.setProperty('--x', activeLink.offsetLeft + 'px');
-  ind.style.setProperty('--w', activeLink.offsetWidth + 'px');
-  ind.classList.add('is-on');
-}
-function setActive(id) {
-  const next = navLinks.find((a) => a.dataset.nav === id) || null;
-  if (next === activeLink) return;
-  activeLink = next;
-  navLinks.forEach((a) => a.classList.toggle('is-active', a === next));
-  moveIndicator();
-}
-if ('IntersectionObserver' in window) {
-  const sectionIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) setActive(e.target.dataset.section);
-      else if (activeLink && activeLink.dataset.nav === e.target.dataset.section && e.boundingClientRect.top > 0) setActive(null);
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('[data-section]').forEach((s) => sectionIO.observe(s));
-}
-addEventListener('resize', moveIndicator);
-
-/* ─── Small things ───────────────────────────────────────────────────── */
-const clockEl = $('[data-clock]');
-if (clockEl) {
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: false });
-  const tick = () => { clockEl.textContent = fmt.format(new Date()); };
-  tick();
-  setInterval(tick, 15000);
-}
-const yearEl = $('[data-year]');
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-/* ─── Marquee (speed follows scroll velocity) ────────────────────────── */
-const rows = $$('.marquee__row').map((row) => {
-  const track = $('.marquee__track', row);
-  const dir = Number(row.dataset.dir) || -1;
-  return { row, track, dir, pos: 0, w: 0 };
-});
-function sizeMarquee() {
-  rows.forEach((r) => {
-    $$('.marquee__track', r.row).slice(1).forEach((t) => t.remove());
-    r.w = r.track.getBoundingClientRect().width;
-    const copies = Math.ceil(innerWidth / Math.max(r.w, 1)) + 1;
-    for (let i = 0; i < copies; i++) r.row.appendChild(r.track.cloneNode(true));
-  });
-}
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeMarquee); else sizeMarquee();
-addEventListener('resize', sizeMarquee);
-
-/* ─── Skill cards: light that follows the pointer ────────────────────── */
-const bento = $('[data-spotlight]');
-if (bento && finePointer) {
-  const cards = $$('.skill', bento);
-  let pending = null;
-  bento.addEventListener('pointermove', (e) => {
-    pending = e;
-    if (bento._raf) return;
-    bento._raf = requestAnimationFrame(() => {
-      bento._raf = 0;
-      cards.forEach((c) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', pending.clientX - r.left + 'px');
-        c.style.setProperty('--my', pending.clientY - r.top + 'px');
-      });
-    });
-  });
-}
-
-/* ─── Magnetic buttons ───────────────────────────────────────────────── */
-if (finePointer && !reduced) {
-  $$('[data-magnetic]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.22}px, ${dy * 0.3}px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-}
-
-/* ─── Timeline + scroll progress ─────────────────────────────────────── */
-const timeline = $('[data-timeline]');
-const jobs = timeline ? $$('.job', timeline) : [];
-const progressEl = $('.progress');
-let lastTl = -1, lastProg = -1;
-function scrollBits(y, H) {
-  const max = doc.scrollHeight - H;
-  const p = max > 0 ? clamp(y / max, 0, 1) : 0;
-  if (Math.abs(p - lastProg) > 0.0005) { progressEl.style.setProperty('--p', p.toFixed(4)); lastProg = p; }
-  if (timeline) {
-    const r = timeline.getBoundingClientRect();
-    const line = H * 0.62;
-    const tp = clamp((line - r.top) / r.height, 0, 1);
-    if (Math.abs(tp - lastTl) > 0.002) { timeline.style.setProperty('--p', tp.toFixed(4)); lastTl = tp; }
-    jobs.forEach((j) => j.classList.toggle('is-lit', j.getBoundingClientRect().top + 46 < line));
+  function paint() {
+    if (!under) return;
+    var css = getComputedStyle(under);
+    var bg = css.getPropertyValue('--bg').trim(), fg = css.getPropertyValue('--fg').trim();
+    bar.style.setProperty('--bar-bg', bg || 'var(--paper)');
+    bar.style.setProperty('--bar-fg', fg || 'var(--ink)');
+    if (themeMeta) themeMeta.setAttribute('content', bg.charAt(0) === '#' ? bg : '#eef1f6');
   }
-}
+  function look() {
+    queued = false;
+    // A little below the bar, so a section reached from the nav already owns it
+    var line = bar.offsetHeight + 24, now = null;
+    fields.forEach(function (el) { if (el.getBoundingClientRect().top <= line) now = el; });
+    now = now || fields[0];
+    if (now !== under) { under = now; paint(); }
 
-/* ─── Pointer ────────────────────────────────────────────────────────── */
-const ptr = { x: innerWidth / 2, y: innerHeight / 2, px: 0, py: 0, mx: 0.5, my: 0.5, has: false };
-const glowEl = $('.cursor-glow');
-const glowPos = { x: ptr.x, y: ptr.y };
-addEventListener('pointermove', (e) => {
-  ptr.x = e.clientX; ptr.y = e.clientY;
-  ptr.mx = e.clientX / innerWidth; ptr.my = e.clientY / innerHeight;
-  ptr.px = ptr.mx * 2 - 1; ptr.py = ptr.my * 2 - 1;
-  if (!ptr.has) { ptr.has = true; if (finePointer) doc.classList.add('has-pointer'); }
-  if (reduced) schedule();
-}, { passive: true });
+    var middle = window.innerHeight * 0.45, current = -1;
+    targets.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= middle) current = i; });
+    if (current !== marked) {
+      marked = current;
+      links.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    }
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(look); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('fieldchange', paint);
+  look();
 
-/* ─── WebGL scene ────────────────────────────────────────────────────── */
-const canvas = $('#gl');
-let scene = null;
-try {
-  scene = createScene({ canvas, stageEls: $$('[data-stage]'), imageBase: 'assets/img/apps/', reduced, mobile });
-  scene.onReady(() => doc.classList.add('gl-ready'));
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); doc.classList.remove('gl-ready'); });
-  canvas.addEventListener('webglcontextrestored', () => doc.classList.add('gl-ready'));
-  scene.start();
-} catch (err) {
-  // No WebGL: the HTML screenshots and the CSS glow are the whole experience
-  scene = null;
-  console.warn('WebGL scene disabled:', err && err.message ? err.message : err);
-}
-
-/* ─── The loop ───────────────────────────────────────────────────────── */
-let last = performance.now() / 1000, lastY = scrollY, vel = 0, raf = 0;
-
-function frame(now) {
-  raf = 0;
-  const t = now / 1000;
-  const dt = clamp(t - last, 0.0001, 0.05);
-  last = t;
-  const y = scrollY, H = innerHeight;
-  vel = lerp(vel, (y - lastY) / dt, 1 - Math.exp(-9 * dt));
-  lastY = y;
-  if (Math.abs(vel) < 0.5) vel = 0;
-
-  scrollBits(y, H);
-
-  if (!reduced) {
-    rows.forEach((r) => {
-      if (!r.w) return;
-      r.pos += (46 + Math.abs(vel) * 0.16) * dt;
-      const x = r.pos % r.w;
-      r.row.style.transform = `translate3d(${r.dir < 0 ? -x : x - r.w}px, 0, 0)`;
-    });
-    if (finePointer && ptr.has) {
-      glowPos.x = lerp(glowPos.x, ptr.x, 1 - Math.exp(-8 * dt));
-      glowPos.y = lerp(glowPos.y, ptr.y, 1 - Math.exp(-8 * dt));
-      glowEl.style.transform = `translate3d(${glowPos.x}px, ${glowPos.y}px, 0)`;
+  /* 2 ─ One tap, out and back ──────────────────────────────────────── */
+  var trip = $('[data-trip]');
+  if (trip) {
+    var hops = $$('.hop', trip), rail = $('.hops', trip), run = 0;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, reduced ? Math.min(ms, 60) : ms); }); };
+    var go = async function () {
+      var mine = ++run;
+      trip.classList.add('is-reset');
+      trip.dataset.s = 'idle';
+      hops.forEach(function (h) { h.classList.remove('is-on'); });
+      rail.classList.remove('is-back');
+      void trip.offsetWidth;                       // drop the old run without animating it away
+      trip.classList.remove('is-reset');
+      trip.dataset.s = 'busy';
+      await wait(180);
+      for (var i = 0; i < hops.length; i++) {
+        if (mine !== run) return;                  // someone pressed again: that run owns the wire
+        hops[i].classList.add('is-on');
+        await wait(620);
+      }
+      if (mine !== run) return;
+      rail.classList.add('is-back');
+      await wait(window.matchMedia('(max-width: 900px)').matches ? 200 : 900);   // stacked, there is no return line
+      if (mine === run) trip.dataset.s = 'done';
+    };
+    $$('[data-trip-run]', trip).forEach(function (b) { b.addEventListener('click', go); });
+    if (observes) {
+      var once = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        once.disconnect();
+        if (!run) setTimeout(function () { if (!run) go(); }, reduced ? 0 : 350);
+      }, { threshold: 0.6 });
+      once.observe($('.trip__phone', trip));
     }
   }
 
-  if (scene) {
-    scene.update({ dt: reduced ? 1 : dt, time: t, scrollY: y, vel, px: ptr.px, py: ptr.py, mx: ptr.mx, my: ptr.my, hasPointer: ptr.has });
+  /* 3 ─ SkillResy: step and screen ─────────────────────────────────── */
+  var story = $('[data-story]');
+  if (story) {
+    var steps = $$('.step', story), screens = $$('.screens img', story), turn = $('.story__stage .turn', story);
+    var setStep = function (at) {
+      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === at); });
+      // The last step has no screen of its own: it turns the phone over
+      var screen = Math.min(at, screens.length - 1);
+      screens.forEach(function (img, i) {
+        img.classList.toggle('is-on', i === screen);
+        img.classList.toggle('is-past', i < screen);
+      });
+      turn.classList.toggle('is-turned', at >= screens.length);
+    };
+    setStep(0);
+    if (observes) {
+      var reader = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setStep(steps.indexOf(e.target)); });
+      }, { rootMargin: '-49% 0px -49% 0px' });
+      steps.forEach(function (s) { reader.observe(s); });
+    }
   }
-  if (!reduced) raf = requestAnimationFrame(frame);
-}
 
-function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
+  /* 4 ─ Loops with an owner: three rounds each time they come into view ── */
+  function whileSeen(el, cls, threshold) {
+    if (!el || !observes || reduced) return;
+    new IntersectionObserver(function (entries) {
+      el.classList.toggle(cls, entries[entries.length - 1].isIntersecting);
+    }, { threshold: threshold }).observe(el.closest('.shot, .feed, .chain') || el);
+  }
+  whileSeen($('.rings'), 'is-ringing', 0.55);
+  whileSeen($('[data-feed]'), 'is-moving', 0.7);
 
-if (reduced) {
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', () => { if (scene) scene.resize(); schedule(); });
-  if (scene) scene.onReady(schedule);
-  schedule();
-} else {
-  addEventListener('resize', () => { if (scene) scene.resize(); });
-  raf = requestAnimationFrame(frame);
-}
+  /* 5 ─ Toolbox ────────────────────────────────────────────────────── */
+  // Only what each project's own section on this page already names, plus the language under it
+  var USED = {
+    skillresy: ['Flutter', 'Dart', 'Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'WebSockets', 'live transcription', 'Stripe API', 'Stripe subscriptions', 'Stripe Tax', 'App Store and Play releases'],
+    reuniteme: ['Flutter', 'Dart', 'Python', 'Django', 'Django REST Framework', 'WebSockets', 'AES-256', 'biometrics', 'HIPAA', 'text-to-speech', 'App Store and Play releases']
+  };
+  var box = $('.toolbox');
+  $$('.tools dd', box).forEach(function (dd) {
+    var names = dd.textContent.replace(/\.$/, '').split(/,\s*(?![^()]*\))/);   // commas, but not the ones inside brackets
+    dd.textContent = '';
+    names.forEach(function (name, i) {
+      var tool = document.createElement('span');
+      tool.className = 'tool';
+      tool.textContent = name;
+      dd.append(tool, i < names.length - 1 ? ', ' : '.');
+    });
+  });
+  var lenses = $$('[data-lens] button', box);
+  lenses.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var app = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.app;
+      box.dataset.lit = app;
+      lenses.forEach(function (o) { o.setAttribute('aria-pressed', String(o.dataset.app === app)); });
+      $$('.tool', box).forEach(function (t) { t.classList.toggle('is-lit', !!app && USED[app].indexOf(t.textContent) > -1); });
+    });
+  });
 
-window.__ready = true;
+  /* 6 ─ Small things ───────────────────────────────────────────────── */
+  var copy = $('[data-copy]');
+  if (copy) {
+    if (!navigator.clipboard) copy.parentElement.remove();
+    else {
+      var label = $('span', copy), rest = label.textContent, back;
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(copy.dataset.copy).then(function () {
+          label.textContent = 'Copied';
+        }, function () {
+          label.textContent = 'Could not copy';
+        }).then(function () {
+          clearTimeout(back);
+          back = setTimeout(function () { label.textContent = rest; }, 1800);
+        });
+      });
+    }
+  }
+
+  var clock = $('[data-clock]');
+  function tick() {
+    if (!clock) return;
+    try {
+      clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Karachi' }).format(new Date());
+    } catch (err) { /* keep the placeholder */ }
+  }
+  tick();
+  setInterval(tick, 20000);
+  var year = $('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
+
+  window.__ready = true;
+}());

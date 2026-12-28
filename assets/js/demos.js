@@ -1,7 +1,7 @@
 /*
  * Product mockup choreography. Only SKYWIREme has one: it has no store listing,
- * so there are no real screenshots to show. The other three products use the
- * store screenshots in the WebGL scene (scene.js).
+ * so there are no real screenshots to show. The other apps use real screens
+ * from their store listings (assets/img/screens/).
  *
  * A demo is a script of beats (wait, move the cursor, press, change state).
  * It plays only while it is on screen. With reduced motion it shows its poster
