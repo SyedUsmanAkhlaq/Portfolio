@@ -351,6 +351,7 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
 .project--d .project__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .project--b .project__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .project--b { padding-bottom: 0; }
+.project--e .project__body { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
 
 .facts { border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
 .facts > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .25rem 1rem; padding: .7rem 0; border-top: 1px solid var(--rule); }
@@ -412,6 +413,15 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
 .demo .stage-frame { background: transparent; border: 0; }
 .demo__note { margin-top: .9rem; font-size: .92rem; color: var(--soft); }
 
+/* Pagerline: the running app, a laptop view with the same incident on a phone */
+.pl { min-width: 0; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+.pl__main { position: relative; padding-bottom: 7%; }
+.pl__desk img { display: block; width: 100%; height: auto; border-radius: .9rem; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .75); }
+.pl__phone { position: absolute; right: 0; bottom: 0; width: 27%; }
+.pl__phone .phone { box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 26px 44px -18px rgba(0, 0, 0, .85); }
+.pl__second { max-width: 82%; }
+.pl .demo__note { margin-top: -.5rem; }
+
 /* Layout D: Beantown Pals. Toys on a shelf: tilted, and they stand up straight under the pointer. */
 .project--d { position: relative; padding-bottom: clamp(9rem, 15vw, 13rem); }
 .project--d > .wrap { position: relative; z-index: 1; }
@@ -426,7 +436,7 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
 
 @media (max-width: 900px) {
   .project__head { grid-template-columns: minmax(0, 1fr); }
-  .project--a .project__body, .project--b .project__body, .project--c .project__body, .project--d .project__body { grid-template-columns: minmax(0, 1fr); }
+  .project--a .project__body, .project--b .project__body, .project--c .project__body, .project--d .project__body, .project--e .project__body { grid-template-columns: minmax(0, 1fr); }
   .facts > div { grid-template-columns: 5.6rem minmax(0, 1fr); }
   .facts--strip { grid-template-columns: 1fr 1fr; }
   .facts--strip > div:last-child { grid-column: 1 / -1; }
@@ -453,7 +463,7 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
   .phone--back { background: none; box-shadow: none; }
   .phone--back .back { position: absolute; inset: 0; }
   .toys.swipe { padding-top: 1.5rem; }
-  .project--c .demo { order: -1; }
+  .project--c .demo, .project--e .pl { order: -1; }
   .toys .shot figcaption { margin-top: 1.9rem; }
 }
 

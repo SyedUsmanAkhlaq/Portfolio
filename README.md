@@ -51,6 +51,7 @@ assets/js/icons.js         Icons used inside the mockup
 assets/fonts/              Familjen Grotesk (display) and Figtree (text), SIL OFL, licences included
 assets/img/screens/        App screens, 640x1231 WebP, cropped out of the store listing images
 assets/img/sites/          Screenshot of a public website, used where a project has no app screens
+assets/img/pagerline/      Screenshots of Pagerline's own web app (my side project), taken from the running app on sample data
 assets/img/og.png          Link-preview image (1200x630)
 assets/Usman_Akhlaq_Resume.pdf
 DESIGN.md                  The design system, for anyone (or any tool) editing the site
@@ -66,4 +67,4 @@ DESIGN.md                  The design system, for anyone (or any tool) editing t
 
 ## Notes
 
-SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens, cropped from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its row uses a small diagram of the data flow. The subscription flow under the opening is a simplified example, labelled as one. SKYWIREme has no store listing, so it keeps an animated mockup (an illustration, labelled as one). The side projects are not live yet and are labelled that way.
+SkillResy, reUNITEme, Beantown Pals and AIOMEGA show real screens, cropped from their store listings. AvantGlamp shows a screenshot of the resort's public website, and 340B Program Management has no screens, so its row uses a small diagram of the data flow. The subscription flow under the opening is a simplified example, labelled as one. SKYWIREme has no store listing, so it keeps an animated mockup (an illustration, labelled as one). The side projects are not live yet and are labelled that way. The Pagerline panel is my own side project, not client work: its images are screenshots of the running app on sample data, and it links to the source on GitHub.

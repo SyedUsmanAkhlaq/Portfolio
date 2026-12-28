@@ -129,7 +129,7 @@
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="wrap work__head">
         <h2 id="work-title">Products I've worked on, from the first screen to the store.</h2>
-        <p class="note">Screens are cropped from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code. The AvantGlamp image is a screenshot of the resort's public website.</p>
+        <p class="note">Screens are cropped from each app's App Store and Google Play listing. SKYWIREme has no store listing, so its mockup is an illustration built in code. The AvantGlamp image is a screenshot of the resort's public website. The Pagerline screens are screenshots of the running app on sample data.</p>
       </div>
 
       <!-- SkillResy: the phone stays put and its screen changes with the step being read. The last step turns it over. -->
@@ -355,12 +355,45 @@
           </figure>
         </article>
       </div>
+
+      <!-- Pagerline: my own project, shown as the running app -->
+      <article class="project project--e" id="pagerline" style="--bg:#14110f; --fg:#ffffff; --soft:rgba(255,255,255,.76); --rule:rgba(255,255,255,.22)">
+        <div class="wrap">
+          <header class="project__head">
+            <h3 class="project__name">Pagerline</h3>
+            <p class="project__pitch">My own project: an on-call app that pages the right person, and keeps climbing the chain until someone answers.</p>
+          </header>
+          <div class="project__body">
+            <div class="project__info">
+              <dl class="facts">
+                <div><dt>Role</dt><dd>Built it alone, backend and web app. A side project, not client work</dd></div>
+                <div><dt>When</dt><dd>December 2026</dd></div>
+                <div><dt>Built with</dt><dd>FastAPI, SQLAlchemy, Postgres, Redis, Celery, WebSockets, Web Push, Docker. The web app is plain JavaScript with a service worker</dd></div>
+              </dl>
+              <ul class="did">
+                <li>An alert arrives over a webhook, the person on call is paged, and the incident climbs the escalation chain if nobody acknowledges it.</li>
+                <li>Escalation is safe to retry. A timer re-reads the incident under a row lock, deadlines live in Postgres, and a job every 30 seconds recovers timers that Redis lost. 71 backend tests, three of them with a real Celery worker.</li>
+                <li>The app works with no connection. Acknowledgements and runbook steps queue on the device and keep the time of the tap. 8 browser tests run in real Chrome.</li>
+              </ul>
+              <p class="links"><a href="https://github.com/SyedUsmanAkhlaq/pagerline" target="_blank" rel="noopener">Source on GitHub</a></p>
+            </div>
+            <div class="pl">
+              <div class="pl__main">
+                <figure class="pl__desk"><img src="assets/img/pagerline/incident-desktop.webp" width="1100" height="739" alt="Pagerline on a laptop: an incident on checkout-api with a countdown to the next escalation level, a runbook half done, and the timeline" loading="lazy" decoding="async" /></figure>
+                <figure class="pl__phone"><div class="phone"><img src="assets/img/pagerline/incident-phone.webp" width="640" height="1230" alt="The same incident on a phone, with a large Acknowledge button and the escalation countdown" loading="lazy" decoding="async" /></div></figure>
+              </div>
+              <figure class="pl__desk pl__second"><img src="assets/img/pagerline/postmortem-desktop.webp" width="1100" height="739" alt="Pagerline post-incident view: time to acknowledge and resolve, escalations, pages sent, and the full timeline" loading="lazy" decoding="async" /></figure>
+              <p class="demo__note">Screenshots of the running app on sample data. A hosted demo does not exist yet.</p>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- ───────────── More work ───────────── -->
     <section id="more" class="more wrap" aria-labelledby="more-title">
       <h2 id="more-title">More apps, and what I build on the side.</h2>
-      <p class="note">Other work I've shipped, then side projects: one is on GitHub, the rest are not live yet.</p>
+      <p class="note">Other work I've shipped, then side projects that are not live yet.</p>
 
       <h3 class="more__sub">Also shipped</h3>
       <article class="slim">
@@ -371,22 +404,7 @@
         </div>
       </article>
 
-      <h3 class="more__sub">Side project <span>Code on GitHub</span></h3>
-      <article class="slim">
-        <div class="slim__who"><h4>Pagerline</h4><p class="row__meta">FastAPI + web app · Demo not hosted yet</p></div>
-        <div class="slim__what">
-          <p>On-call companion for small platform teams. An alert arrives over a webhook, the person on call is paged, and if nobody acknowledges it the incident climbs the escalation chain. Runbooks still work with no connection, and every incident gets a timeline.</p>
-          <p class="links"><a href="https://github.com/SyedUsmanAkhlaq/pagerline" target="_blank" rel="noopener">Source on GitHub</a></p>
-          <details><summary>More</summary>
-            <p>Most of the work went into making escalation safe to retry. A timer re-reads the incident under a row lock and acts only if it is still due, the deadline is stored in Postgres, and a job every 30 seconds recovers timers that Redis lost. Each of those has a test, three of them with a real Celery worker.</p>
-            <p>The web app queues acknowledgements and notes while offline and dates them with the moment of the tap. The README lists what I have not tested, including a real phone and a hosted deploy.</p>
-            <p><b>Backend:</b> FastAPI, SQLAlchemy, Alembic, Postgres, Redis, Celery, WebSockets, Web Push, Docker. 71 tests.</p>
-            <p><b>Web app:</b> plain JavaScript with a service worker and IndexedDB, no build step. 8 browser tests in real Chrome.</p>
-          </details>
-        </div>
-      </article>
-
-      <h3 class="more__sub">More side projects <span>Not live yet</span></h3>
+      <h3 class="more__sub">Side projects <span>Not live yet</span></h3>
       <div class="sides">
         <article class="slim side">
           <div class="slim__who"><h4>Groundtruth</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
