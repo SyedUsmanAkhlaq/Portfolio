@@ -360,7 +360,7 @@
     <!-- ───────────── More work ───────────── -->
     <section id="more" class="more wrap" aria-labelledby="more-title">
       <h2 id="more-title">More apps, and what I build on the side.</h2>
-      <p class="note">Other work I've shipped, then side projects that are not live yet.</p>
+      <p class="note">Other work I've shipped, then side projects: one is on GitHub, the rest are not live yet.</p>
 
       <h3 class="more__sub">Also shipped</h3>
       <article class="slim">
@@ -371,7 +371,22 @@
         </div>
       </article>
 
-      <h3 class="more__sub">Side projects <span>Not live yet</span></h3>
+      <h3 class="more__sub">Side project <span>Code on GitHub</span></h3>
+      <article class="slim">
+        <div class="slim__who"><h4>Pagerline</h4><p class="row__meta">FastAPI + web app · Demo not hosted yet</p></div>
+        <div class="slim__what">
+          <p>On-call companion for small platform teams. An alert arrives over a webhook, the person on call is paged, and if nobody acknowledges it the incident climbs the escalation chain. Runbooks still work with no connection, and every incident gets a timeline.</p>
+          <p class="links"><a href="https://github.com/SyedUsmanAkhlaq/pagerline" target="_blank" rel="noopener">Source on GitHub</a></p>
+          <details><summary>More</summary>
+            <p>Most of the work went into making escalation safe to retry. A timer re-reads the incident under a row lock and acts only if it is still due, the deadline is stored in Postgres, and a job every 30 seconds recovers timers that Redis lost. Each of those has a test, three of them with a real Celery worker.</p>
+            <p>The web app queues acknowledgements and notes while offline and dates them with the moment of the tap. The README lists what I have not tested, including a real phone and a hosted deploy.</p>
+            <p><b>Backend:</b> FastAPI, SQLAlchemy, Alembic, Postgres, Redis, Celery, WebSockets, Web Push, Docker. 71 tests.</p>
+            <p><b>Web app:</b> plain JavaScript with a service worker and IndexedDB, no build step. 8 browser tests in real Chrome.</p>
+          </details>
+        </div>
+      </article>
+
+      <h3 class="more__sub">More side projects <span>Not live yet</span></h3>
       <div class="sides">
         <article class="slim side">
           <div class="slim__who"><h4>Groundtruth</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
@@ -403,17 +418,6 @@
               <p>Isolate-based decode, a byte-budgeted LRU cache, velocity-based prefetch, adaptive quality on RTT, and a perf harness that parses <code>flutter drive --profile</code> timelines so regressions fail CI.</p>
               <p><b>App:</b> Flutter, dart:isolate, cached_network_image, flutter_driver, Patrol.</p>
               <p><b>Backend:</b> FastAPI, Postgres, S3, Redis, k6.</p>
-            </details>
-          </div>
-        </article>
-        <article class="slim side">
-          <div class="slim__who"><h4>Pagerline</h4><p class="row__meta">Flutter + FastAPI · Not live yet</p></div>
-          <div class="slim__what">
-            <p>On-call companion for small platform teams: runbook execution, ack and escalation chains, and post-incident timelines.</p>
-            <details><summary>More</summary>
-              <p>It is push-driven, with offline runbook caching so it works from a phone at 3am with no signal.</p>
-              <p><b>App:</b> Flutter, Riverpod, Drift, FCM, WorkManager.</p>
-              <p><b>Backend:</b> FastAPI, Postgres, Redis, Celery, WebSockets, Docker.</p>
             </details>
           </div>
         </article>
