@@ -485,13 +485,21 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .trio .shot:nth-child(2) { z-index: 1; }
 
-/* 340B: data moving from the source systems, through the backend, to the app */
+/* 340B: files and clinical data come in, the Django backend works through them, the app shows claims, inventory and graphs */
 .feed { background: #c6efe6; border-radius: 1rem; color: var(--ink); }
 .feed svg { display: block; width: 100%; height: auto; }
 .feed__box rect, .feed__out rect { fill: var(--white); }
 .feed__core { fill: var(--ink); }
+.feed__stage { fill: #1b2230; stroke: #2a3446; stroke-width: 1; }
 .feed__rows path { stroke: #7fb9ad; stroke-width: 5; stroke-linecap: round; }
-.feed__text { font: 650 14px var(--font-text); fill: currentColor; }
+.feed__bars rect { fill: #7fb9ad; }
+.feed__bars .feed__bar-on { fill: var(--ink); }
+.feed__pill { fill: var(--ink); opacity: .85; }
+.feed__tick { stroke: #7fe0c8; }
+.feed__text { font: 650 12.5px var(--font-text); fill: currentColor; }
+.feed__head { font-size: 13px; }
+.feed__lab { font-size: 12px; }
+.feed__ink { fill: var(--ink); }
 .feed__on { fill: var(--white); }
 .feed__dots circle { fill: var(--ember); offset-path: var(--p); offset-rotate: 0deg; opacity: 0; }
 
@@ -646,6 +654,10 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
   .feed.is-moving circle { animation: feed 1500ms var(--ease-in-out) 3; }
   .feed.is-moving circle:nth-child(2) { animation-delay: 220ms; }
   .feed.is-moving circle:nth-child(3) { animation-delay: 440ms; }
+  .feed.is-moving .feed__stage { animation: stage-on 2400ms var(--ease-in-out) 3; }
+  .feed.is-moving .feed__stage:nth-child(2) { animation-delay: 400ms; }
+  .feed.is-moving .feed__stage:nth-child(3) { animation-delay: 800ms; }
+  .feed.is-moving .feed__stage:nth-child(4) { animation-delay: 1200ms; }
 
   @supports (animation-timeline: view()) {
     .project__name { animation: name-up linear both; animation-timeline: view(); animation-range: entry 20% cover 26%; }
@@ -678,6 +690,7 @@ nav > .ts-routes[popover] { background: #1b2230; color: var(--white); }
 @keyframes stop-in { from { opacity: 0; transform: translateX(8px); } }
 @keyframes wire-down { from { transform: scaleY(0); } }
 @keyframes ring { 0% { transform: scale(.35); opacity: 0; } 18% { opacity: .5; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes stage-on { 0%, 100% { fill: #1b2230; } 14%, 30% { fill: #2f6b60; } }
 @keyframes feed { 0% { offset-distance: 0%; opacity: 0; } 12%, 86% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes name-up { from { clip-path: inset(-10% -5% 100% -5%); translate: 0 42%; } to { clip-path: inset(-10% -5% -25% -5%); translate: 0 0; } }
 @keyframes fill-down { from { transform: scaleY(0); } }
