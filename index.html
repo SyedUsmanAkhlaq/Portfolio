@@ -324,17 +324,29 @@
             <p class="links"><a href="https://purelogics.com/healthcare/340b-program-management/" target="_blank" rel="noopener">PureLogics 340B page</a></p>
           </div>
           <figure class="row__media feed" data-feed>
-            <svg viewBox="0 0 400 300" role="img" aria-label="Diagram: data from the source systems goes through the backend to inventory, claims and graphs in the mobile app">
+            <svg viewBox="0 0 400 290" role="img" aria-label="Diagram: files and clinical data come into the Django backend, which handles intake, validation rules, claims and inventory, and feed the Flutter app's claims, inventory and graphs">
               <g fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M96 78H150M96 150H150M96 222H150" /><path d="M238 150H262M262 78V222M262 78H286M262 150H286M262 222H286" />
-                <path d="M150 78V222" />
+                <path d="M106 105H117M106 197H117M117 105V197M117 151H128" /><path d="M272 151H296" />
               </g>
-              <g class="feed__box"><rect x="24" y="58" width="72" height="40" rx="8"/><rect x="24" y="130" width="72" height="40" rx="8"/><rect x="24" y="202" width="72" height="40" rx="8"/></g>
-              <g class="feed__rows"><path d="M38 72h44M38 84h28M38 144h44M38 156h34M38 216h44M38 228h22"/></g>
-              <rect class="feed__core" x="140" y="108" width="98" height="84" rx="10"/>
-              <g class="feed__out"><rect x="286" y="58" width="92" height="40" rx="8"/><rect x="286" y="130" width="92" height="40" rx="8"/><rect x="286" y="202" width="92" height="40" rx="8"/></g>
-              <g class="feed__dots"><circle r="5" style="--p:path('M96 78H150V150H262V222H286')"/><circle r="5" style="--p:path('M96 150H262V150H286')"/><circle r="5" style="--p:path('M96 222H150V150H262V78H286')"/></g>
-              <g class="feed__text" text-anchor="middle"><text x="60" y="34">Source data</text><text class="feed__on" x="189" y="155">Backend</text><text x="332" y="34">Mobile app</text><text x="332" y="83">Inventory</text><text x="332" y="155">Claims</text><text x="332" y="227">Graphs</text></g>
+              <g class="feed__text feed__head" text-anchor="middle"><text x="58" y="26">Comes in</text><text x="200" y="26">Django backend</text><text x="342" y="26">Flutter app</text></g>
+              <g class="feed__box">
+                <rect x="10" y="73" width="96" height="64" rx="8"/><rect x="10" y="165" width="96" height="64" rx="8"/>
+              </g>
+              <g class="feed__rows"><path d="M20 112h52M20 124h34M20 204h52M20 216h34"/></g>
+              <g class="feed__text feed__ink"><text x="20" y="97">Files</text><text x="20" y="189">Clinical data</text></g>
+              <rect class="feed__core" x="128" y="40" width="144" height="222" rx="12" />
+              <g class="feed__stages">
+                <rect class="feed__stage" x="138" y="56" width="124" height="40" rx="8"/><rect class="feed__stage" x="138" y="106" width="124" height="40" rx="8"/>
+                <rect class="feed__stage" x="138" y="156" width="124" height="40" rx="8"/><rect class="feed__stage" x="138" y="206" width="124" height="40" rx="8"/>
+              </g>
+              <g class="feed__text feed__on feed__lab"><text x="148" y="81">Intake</text><text x="148" y="131">Validation rules</text><text x="148" y="181">Claims</text><text x="148" y="231">Inventory</text></g>
+              <path class="feed__tick" d="M244 122l3.6 3.6L254 118.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="feed__out"><rect x="296" y="40" width="92" height="222" rx="16"/></g>
+              <g class="feed__rows"><path d="M308 76h58M308 88h40M308 126h58M308 138h40"/></g>
+              <g class="feed__bars"><rect x="308" y="214" width="12" height="20" rx="2"/><rect x="328" y="196" width="12" height="38" rx="2"/><rect x="348" y="206" width="12" height="28" rx="2"/><rect class="feed__bar-on" x="368" y="178" width="12" height="56" rx="2"/></g>
+              <g class="feed__text feed__ink"><text x="308" y="63">Claims</text><text x="308" y="113">Inventory</text><text x="308" y="163">Graphs</text></g>
+              <rect class="feed__pill" x="328" y="250" width="32" height="4" rx="2"/>
+              <g class="feed__dots"><circle r="5" style="--p:path('M106 105H117V151H128')"/><circle r="5" style="--p:path('M106 197H117V151H128')"/><circle r="5" style="--p:path('M272 151H296')"/></g>
             </svg>
           </figure>
         </article>
